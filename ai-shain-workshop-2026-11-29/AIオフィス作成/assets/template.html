@@ -1,0 +1,1377 @@
+<title>AI OFFICE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Mono:wght@400;500&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: 斜め上から見下ろす1フロアのオフィス（SVG）を主役に、上に社名バー、下に部屋ナビ。カードは右上（スマホは下から） */
+:root {
+  --bg: #E4E9EF; --fg: #17202B; --muted: #5B6878; --panel: #FFFFFF; --line: #D3DBE4;
+  --accent: #2A55F0; --accent-ink: #FFFFFF; --live: #19A86B;
+  --font-display: "Bricolage Grotesque", "Zen Kaku Gothic New", system-ui, sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --dot: rgba(23,32,43,.08);
+  --sky-a: #CFE8F7; --sky-b: #EAF5FB; --bldg: #B7CBDA; --bldg-2: #A6BCCD; --city-o: 0;
+  --wall-a: #F6F7F9; --wall-b: #E3E7EC; --wall-top: #C7CED7; --wall-end: #D5DBE2; --frame: #3A4350;
+  --slab-a: #B8C0CA; --slab-b: #A2AAB5;
+  --fl-work: #D9DDE2; --fl-lib: #C9A57C; --fl-sem: #4F6E5E; --fl-booth: #93A3B8; --fl-meet: #E6E0D7; --fl-lounge: #DDBB8F; --fl-ent: #E5E7EB;
+  --fl-line: rgba(60,45,30,.16); --grid-line: rgba(40,50,65,.10);
+  --desk-t: #F3EFE8; --desk-l: #D8CCB8; --desk-r: #BFAF95;
+  --wood-t: #C8A47A; --wood-l: #A9845B; --wood-r: #8F6D48;
+  --dark-t: #3B4350; --dark-l: #2C333D; --dark-r: #222830;
+  --chair: #2D343F; --chair-2: #3C4552;
+  --lid: #C9CFD8; --lid-dot: #F4F6F9;
+  --glass: rgba(170,212,238,.13); --glass-edge: rgba(95,135,165,.55);
+  --sofa-t: #E3A93F; --sofa-l: #C98F2A; --sofa-r: #B17C20;
+  --teal-t: #2F7D78; --teal-l: #276A66; --teal-r: #1F5754;
+  --rug: #EAD9C2; --mat: #3E4652;
+  --plant-a: #3E9160; --plant-b: #2C7248; --pot: #ECE6DD; --pot-r: #D2CABD;
+  --table-green: #2F8A5F;
+  --screen: #1E2633; --screen-ink: #EAF0FF;
+  --sign: #14171C; --sign-edge: #4A515C; --sign-halo: rgba(255,210,140,0); --sign-plate: #E9ECF0;
+  --lamp: #FFD58A; --lamp-o: 0;
+  --shadow: rgba(18,26,38,.20);
+  --tag-bg: #17202B; --tag-fg: #FFFFFF;
+  --bubble: #FFFFFF; --bubble-fg: #17202B; --bubble-line: rgba(23,32,43,.14);
+  --decal: rgba(23,32,43,.42);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1219; --fg: #E7ECF3; --muted: #93A0B1; --panel: #171E28; --line: #283241;
+  --accent: #7390FF; --accent-ink: #0E1219; --live: #3FD69A;
+  --dot: rgba(231,236,243,.06);
+  --sky-a: #0E1A2E; --sky-b: #1A2C48; --bldg: #18243A; --bldg-2: #121C2E; --city-o: 1;
+  --wall-a: #2A313B; --wall-b: #232A33; --wall-top: #39424F; --wall-end: #2F3742; --frame: #11161D;
+  --slab-a: #1D232C; --slab-b: #171C24;
+  --fl-work: #353A42; --fl-lib: #4E3F30; --fl-sem: #263A31; --fl-booth: #384457; --fl-meet: #45413C; --fl-lounge: #57452F; --fl-ent: #3A3E46;
+  --fl-line: rgba(0,0,0,.22); --grid-line: rgba(255,255,255,.05);
+  --desk-t: #4A4640; --desk-l: #3A362F; --desk-r: #2F2B26;
+  --wood-t: #5E4A35; --wood-l: #4C3B2A; --wood-r: #3E3022;
+  --dark-t: #262C35; --dark-l: #1C2128; --dark-r: #161A20;
+  --chair: #1A1F27; --chair-2: #252B35;
+  --lid: #9FC9F2; --lid-dot: #E8F4FF;
+  --glass: rgba(120,170,220,.10); --glass-edge: rgba(150,190,230,.40);
+  --sofa-t: #A7782A; --sofa-l: #8C6421; --sofa-r: #77541B;
+  --teal-t: #23544F; --teal-l: #1C4642; --teal-r: #163835;
+  --rug: #4A4237; --mat: #20252D;
+  --plant-a: #2C6A47; --plant-b: #1F5034; --pot: #555049; --pot-r: #45403A;
+  --table-green: #1F5E40;
+  --screen: #0B1018; --screen-ink: #CFE0FF;
+  --sign: #0A0C0F; --sign-edge: #1C2027; --sign-halo: rgba(255,206,140,.75); --sign-plate: #2F3640;
+  --lamp: #FFC970; --lamp-o: .32;
+  --shadow: rgba(0,0,0,.35);
+  --tag-bg: #E7ECF3; --tag-fg: #0E1219;
+  --bubble: #232C39; --bubble-fg: #E7ECF3; --bubble-line: rgba(231,236,243,.16);
+  --decal: rgba(231,236,243,.38);
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #0E1219; --fg: #E7ECF3; --muted: #93A0B1; --panel: #171E28; --line: #283241;
+  --accent: #7390FF; --accent-ink: #0E1219; --live: #3FD69A;
+  --dot: rgba(231,236,243,.06);
+  --sky-a: #0E1A2E; --sky-b: #1A2C48; --bldg: #18243A; --bldg-2: #121C2E; --city-o: 1;
+  --wall-a: #2A313B; --wall-b: #232A33; --wall-top: #39424F; --wall-end: #2F3742; --frame: #11161D;
+  --slab-a: #1D232C; --slab-b: #171C24;
+  --fl-work: #353A42; --fl-lib: #4E3F30; --fl-sem: #263A31; --fl-booth: #384457; --fl-meet: #45413C; --fl-lounge: #57452F; --fl-ent: #3A3E46;
+  --fl-line: rgba(0,0,0,.22); --grid-line: rgba(255,255,255,.05);
+  --desk-t: #4A4640; --desk-l: #3A362F; --desk-r: #2F2B26;
+  --wood-t: #5E4A35; --wood-l: #4C3B2A; --wood-r: #3E3022;
+  --dark-t: #262C35; --dark-l: #1C2128; --dark-r: #161A20;
+  --chair: #1A1F27; --chair-2: #252B35;
+  --lid: #9FC9F2; --lid-dot: #E8F4FF;
+  --glass: rgba(120,170,220,.10); --glass-edge: rgba(150,190,230,.40);
+  --sofa-t: #A7782A; --sofa-l: #8C6421; --sofa-r: #77541B;
+  --teal-t: #23544F; --teal-l: #1C4642; --teal-r: #163835;
+  --rug: #4A4237; --mat: #20252D;
+  --plant-a: #2C6A47; --plant-b: #1F5034; --pot: #555049; --pot-r: #45403A;
+  --table-green: #1F5E40;
+  --screen: #0B1018; --screen-ink: #CFE0FF;
+  --sign: #0A0C0F; --sign-edge: #1C2027; --sign-halo: rgba(255,206,140,.75); --sign-plate: #2F3640;
+  --lamp: #FFC970; --lamp-o: .32;
+  --shadow: rgba(0,0,0,.35);
+  --tag-bg: #E7ECF3; --tag-fg: #0E1219;
+  --bubble: #232C39; --bubble-fg: #E7ECF3; --bubble-line: rgba(231,236,243,.16);
+  --decal: rgba(231,236,243,.38);
+  color-scheme: dark;
+}
+
+html, body { height: 100%; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); overflow: hidden; }
+.app { height: 100%; display: grid; grid-template-rows: auto auto 1fr auto; }
+
+.top { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding-block: 12px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); border-bottom: 1px solid var(--line); background: var(--panel); position: relative; z-index: 3; }
+.brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.brand h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -.01em; }
+.brand h1 b { color: var(--accent); font-weight: 800; }
+.brand span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.stats { display: flex; gap: 18px; margin-left: auto; align-items: center; }
+.stat { display: flex; flex-direction: column; line-height: 1.1; }
+.stat .n { font-family: var(--font-display); font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.clock { font-family: var(--font-mono); font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.clock i { width: 7px; height: 7px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 25%, transparent); }
+.btn { white-space: nowrap; font: 500 13px var(--font-body); color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+.btn:hover { border-color: var(--fg); }
+.btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn:focus-visible, .chip:focus-visible, .person:focus-visible, .row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.stage { position: relative; min-height: 0; overflow: hidden; background-color: var(--bg); background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 18px 18px; touch-action: none; }
+#world { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; -webkit-user-select: none; }
+#world.dragging { cursor: grabbing; }
+
+.rooms { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); border-top: 1px solid var(--line); background: var(--panel); scrollbar-width: none; padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
+.chip { flex: none; font: 500 13px var(--font-body); color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; display: flex; gap: 6px; align-items: baseline; }
+.chip small { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip[aria-pressed="true"] small { color: inherit; opacity: .7; }
+
+.zoom { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
+.zoom button { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font: 500 18px var(--font-mono); cursor: pointer; }
+.zoom button.fit { font-size: 11px; font-family: var(--font-body); }
+
+.feed { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 16px; width: 340px; background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; backdrop-filter: blur(6px); pointer-events: none; }
+.feed h2 { margin: 0 0 6px; font: 500 11px var(--font-mono); letter-spacing: .08em; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.feed h2 i { width: 6px; height: 6px; border-radius: 50%; background: var(--live); }
+.feed ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.feed li { font-size: 12px; display: grid; grid-template-columns: 40px 1fr; gap: 6px; min-width: 0; }
+.feed li time { font-family: var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.feed li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.feed li b { font-weight: 700; }
+
+.hint { text-align: center; font-size: 12px; color: var(--muted); padding: 6px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+
+.card { position: absolute; top: 14px; right: max(16px, env(safe-area-inset-right, 0px)); width: 330px; max-width: calc(100% - 32px); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 40px -18px rgba(0,0,0,.35); overflow: hidden; z-index: 4; }
+.card-head { display: grid; grid-template-columns: 88px 1fr; gap: 14px; padding: 16px 16px 12px; align-items: center; position: relative; }
+.portrait { width: 88px; height: 88px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 12%, var(--panel)); overflow: hidden; }
+.portrait svg { width: 100%; height: 100%; display: block; }
+.card .dept { font: 500 11px var(--font-mono); letter-spacing: .06em; color: var(--accent); margin-bottom: 4px; }
+.card h3 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
+.card .title { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.card .x { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 8px; border: 0; background: transparent; color: var(--muted); font-size: 18px; cursor: pointer; }
+.card .x:hover { background: var(--line); color: var(--fg); }
+.card-body { padding: 0 16px 16px; display: grid; gap: 12px; }
+.card .line { margin: 0; font-size: 14px; line-height: 1.7; }
+.now { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--live) 9%, transparent); }
+.now i { width: 7px; height: 7px; border-radius: 50%; background: var(--live); flex: none; animation: pulse 1.6s ease-in-out infinite; }
+.now b { color: var(--fg); font-weight: 500; }
+.team h4 { margin: 0 0 6px; font: 500 11px var(--font-mono); letter-spacing: .06em; color: var(--muted); }
+.team ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.team li { font-size: 11.5px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
+.team .solo { font-size: 12px; color: var(--muted); }
+.badge-new { display: inline-block; font: 500 10px var(--font-mono); background: var(--accent); color: var(--accent-ink); border-radius: 4px; padding: 2px 6px; margin-left: 6px; vertical-align: 2px; }
+@keyframes pulse { 50% { opacity: .35; } }
+.doc rect { fill: #fff; stroke: var(--accent); stroke-width: 1.6; } .doc path { stroke: var(--accent); stroke-width: 1.4; fill: none; stroke-linecap: round; } .doc { pointer-events: none; }
+.ppball { fill: #fff; stroke: var(--accent); stroke-width: 1.2; pointer-events: none; }
+
+.drawer { position: absolute; top: 0; left: 0; bottom: 0; width: 340px; max-width: 100%; background: var(--panel); border-right: 1px solid var(--line); z-index: 5; display: grid; grid-template-rows: auto 1fr; box-shadow: 18px 0 40px -24px rgba(0,0,0,.4); }
+.drawer-head { padding: 14px 16px; display: grid; gap: 10px; border-bottom: 1px solid var(--line); padding-left: max(16px, env(safe-area-inset-left, 0px)); }
+.drawer-head div { display: flex; justify-content: space-between; align-items: center; }
+.drawer-head h2 { margin: 0; font-size: 16px; }
+.drawer input { font: 14px var(--font-body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; box-sizing: border-box; }
+.drawer-list { overflow-y: auto; padding: 6px 0 20px; padding-left: max(0px, env(safe-area-inset-left, 0px)); }
+.grp h5 { margin: 12px 16px 4px; font: 500 11px var(--font-mono); letter-spacing: .06em; color: var(--muted); }
+.row { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; width: 100%; text-align: left; background: none; border: 0; padding: 6px 16px; cursor: pointer; color: var(--fg); font-family: var(--font-body); }
+.row:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.row svg { width: 34px; height: 34px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+.row b { display: block; font-size: 13px; font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.row small { display: block; font-size: 11px; color: var(--muted); }
+
+/* SVG scene */
+.wall-a{fill:var(--wall-a)} .wall-b{fill:var(--wall-b)} .wall-top{fill:var(--wall-top)} .wall-end{fill:var(--wall-end)}
+.slab-a{fill:var(--slab-a)} .slab-b{fill:var(--slab-b)}
+.sky{fill:url(#sky)} .bldg{fill:var(--bldg)} .bldg2{fill:var(--bldg-2)} .citylight{fill:var(--lamp);opacity:var(--city-o)}
+.frame{fill:none;stroke:var(--frame);stroke-width:2}
+.mull{stroke:var(--frame);stroke-width:1.4}
+.fl-work{fill:var(--fl-work)} .fl-lib{fill:var(--fl-lib)} .fl-sem{fill:var(--fl-sem)} .fl-booth{fill:var(--fl-booth)} .fl-meet{fill:var(--fl-meet)} .fl-lounge{fill:var(--fl-lounge)} .fl-ent{fill:var(--fl-ent)}
+.plank{stroke:var(--fl-line);stroke-width:1;fill:none} .gridl{stroke:var(--grid-line);stroke-width:1;fill:none}
+.desk-t{fill:var(--desk-t)} .desk-l{fill:var(--desk-l)} .desk-r{fill:var(--desk-r)}
+.wood-t{fill:var(--wood-t)} .wood-l{fill:var(--wood-l)} .wood-r{fill:var(--wood-r)}
+.dark-t{fill:var(--dark-t)} .dark-l{fill:var(--dark-l)} .dark-r{fill:var(--dark-r)}
+.chair{fill:var(--chair)} .chair2{fill:var(--chair-2)}
+.lid{fill:var(--lid)} .lid-dot{fill:var(--lid-dot)}
+.glass{fill:var(--glass)} .glass-edge{stroke:var(--glass-edge);stroke-width:1.5;fill:none}
+.sofa-t{fill:var(--sofa-t)} .sofa-l{fill:var(--sofa-l)} .sofa-r{fill:var(--sofa-r)}
+.teal-t{fill:var(--teal-t)} .teal-l{fill:var(--teal-l)} .teal-r{fill:var(--teal-r)}
+.rug{fill:var(--rug)} .mat{fill:var(--mat)}
+.plant-a{fill:var(--plant-a)} .plant-b{fill:var(--plant-b)} .pot{fill:var(--pot)} .pot-r{fill:var(--pot-r)}
+.green-t{fill:var(--table-green)} .net{fill:none;stroke:var(--pot);stroke-width:1.5}
+.screen{fill:var(--screen)} .screen-ink{fill:var(--screen-ink)} .screen-acc{fill:var(--accent)}
+/* 壁の社名サイン：黒い切り文字。夜は文字の裏から照らす（ハロー照明） */
+.sign{fill:var(--sign);font-family:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.04em;filter:drop-shadow(0 0 7px var(--sign-halo)) drop-shadow(0 0 2px var(--sign-halo))}
+.sign-edge{fill:var(--sign-edge);font-family:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.04em}
+.sign-plate{fill:var(--sign-plate)}
+.sign-bar{fill:var(--accent)}
+.sign-cap{fill:var(--sign);font-family:var(--font-mono);font-weight:500;letter-spacing:.32em;opacity:.75}
+.pool-in{stop-color:var(--lamp);stop-opacity:var(--lamp-o)} .pool-out{stop-color:var(--lamp);stop-opacity:0}
+.sky-a{stop-color:var(--sky-a)} .sky-b{stop-color:var(--sky-b)}
+.decal{fill:var(--decal);font-family:var(--font-mono);font-weight:500;letter-spacing:.12em}
+.decal-jp{fill:var(--decal);font-family:var(--font-body);font-weight:700}
+.logo{fill:var(--accent);font-family:var(--font-display);font-weight:800}
+.shadow{fill:var(--shadow)}
+.book{opacity:.9}
+
+.person { cursor: pointer; outline: none; }
+.person .hit { fill: transparent; }
+.person.sel .ring, .person:hover .ring, .person:focus-visible .ring { opacity: 1; }
+.ring { fill: none; stroke: var(--accent); stroke-width: 2.4; opacity: 0; transition: opacity .15s; }
+.npc { pointer-events: none; }
+.tag rect { fill: var(--tag-bg); } .tag text { fill: var(--tag-fg); font-family: var(--font-body); font-weight: 700; font-size: 11px; }
+.bubble rect { fill: var(--bubble); stroke: var(--bubble-line); } .bubble path { fill: var(--bubble); stroke: var(--bubble-line); }
+.bubble text { fill: var(--bubble-fg); font-family: var(--font-body); font-size: 11px; font-weight: 500; }
+.bubble { animation: pop .25s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(4px); } }
+
+.typing .hl { animation: tap .32s ease-in-out infinite alternate; }
+.typing .hr { animation: tap .32s .16s ease-in-out infinite alternate; }
+.idle .up, .read .up, .typing .up { animation: breathe 3.4s ease-in-out infinite; }
+.talk .up { animation: nod 2.2s ease-in-out infinite; }
+.talk .hr { animation: wave 1.8s ease-in-out infinite; }
+.walking .ll { animation: step .26s ease-in-out infinite alternate; }
+.walking .lr { animation: step .26s .26s ease-in-out infinite alternate; }
+.walking .up { animation: bob .26s ease-in-out infinite alternate; }
+.present .hr { animation: point 2.4s ease-in-out infinite; }
+@keyframes tap { to { transform: translateY(-1.8px); } }
+@keyframes breathe { 50% { transform: translateY(-.8px); } }
+@keyframes nod { 30% { transform: translateY(-1px); } 60% { transform: translateY(.4px); } }
+@keyframes wave { 50% { transform: translateY(-2.5px); } }
+@keyframes step { from { transform: translateY(0); } to { transform: translateY(-2.4px); } }
+@keyframes bob { to { transform: translateY(-1px); } }
+@keyframes point { 50% { transform: translate(1px,-2px); } }
+
+.ask { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+.ask small { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+.btn.wide { width: 100%; padding: 10px 12px; font-weight: 700; }
+.btn.sm { padding: 5px 10px; font-size: 12px; }
+.btn:disabled { opacity: .55; cursor: default; }
+.link { background: none; border: 0; padding: 0; color: var(--muted); font: 12px var(--font-body); text-decoration: underline; cursor: pointer; justify-self: start; }
+.count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 4px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); font: 500 11px var(--font-mono); box-sizing: border-box; }
+.inbox { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--line); box-shadow: -18px 0 40px -24px rgba(0,0,0,.4); }
+.inbox .drawer-head { padding-left: 16px; padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.inbox .drawer-head p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.req { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.req div { min-width: 0; }
+.req b { display: block; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.req small { display: block; font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+.req .acts { display: flex; gap: 6px; }
+.empty { padding: 20px 16px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.toast { position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); z-index: 6; width: max-content; max-width: calc(100% - 32px); box-sizing: border-box; background: var(--tag-bg); color: var(--tag-fg); font-size: 13px; line-height: 1.5; padding: 8px 14px; border-radius: 10px; }
+
+@media (max-width: 760px) {
+  .brand span, .stat:nth-child(3), .feed, .clock { display: none; }
+  .stats { gap: 12px; }
+  .top { gap: 10px 14px; }
+  .card { top: auto; bottom: 0; right: 0; left: 0; width: auto; max-width: none; border-radius: 16px 16px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .card-head { padding-left: max(16px, env(safe-area-inset-left, 0px)); }
+  .zoom { bottom: 16px; }
+  .hint { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, .bubble { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="brand"><h1 id="officeName">AI OFFICE</h1><span id="owner"></span></div>
+    <div class="stats">
+      <div class="stat"><span class="n" id="sSkills">0</span><span class="l">AI社員</span></div>
+      <div class="stat"><span class="n" id="sAgents">0</span><span class="l">チームの係</span></div>
+      <div class="stat"><span class="n" id="sDepts">0</span><span class="l">チーム</span></div>
+      <div class="clock"><i></i><span id="clock">--:--</span></div>
+      <button class="btn" id="openInbox" type="button" hidden>申請<span class="count" id="inboxCount">0</span></button>
+      <button class="btn primary" id="openRoster" type="button">社員名簿</button>
+    </div>
+  </header>
+
+  <div class="hint" id="hint">社員をクリックすると、何ができるかが分かります</div>
+
+  <main class="stage" id="stage">
+    <svg id="world" role="img" aria-label="AI社員が働くオフィスの見取り図"></svg>
+        <section class="feed" aria-live="off"><h2><i></i>LIVE</h2><ol id="feed"></ol></section>
+    <div class="zoom">
+      <button type="button" id="zin" aria-label="拡大">+</button>
+      <button type="button" id="zout" aria-label="縮小">−</button>
+      <button type="button" id="zfit" class="fit" aria-label="全体を表示">全体</button>
+    </div>
+    <aside class="card" id="card" hidden aria-live="polite">
+      <div class="card-head">
+        <div class="portrait" id="cPortrait"></div>
+        <div style="min-width:0">
+          <div class="dept" id="cDept"></div>
+          <h3 id="cName"></h3>
+          <div class="title" id="cTitle"></div>
+          <div class="title" id="cAuthor" hidden></div>
+        </div>
+        <button class="x" id="cClose" type="button" aria-label="閉じる">×</button>
+      </div>
+      <div class="card-body">
+        <p class="line" id="cLine"></p>
+        <div class="now"><i></i><span>いま：<b id="cNow"></b></span></div>
+        <div class="team" id="cTeam"></div>
+        <div class="ask" id="cAsk" hidden></div>
+      </div>
+    </aside>
+    <aside class="drawer inbox" id="inbox" hidden>
+      <div class="drawer-head">
+        <div><h2>スキルの申請</h2><button class="btn" id="closeInbox" type="button">閉じる</button></div>
+        <p>承認すると、申請した人のカードに「受け取る」ボタンが出ます。見送りにすると、その人には「今回は見送り」と出ます。</p>
+      </div>
+      <div class="drawer-list" id="inboxList"></div>
+    </aside>
+    <div class="toast" id="toast" hidden role="status"></div>
+    <aside class="drawer" id="drawer" hidden>
+      <div class="drawer-head">
+        <div><h2>社員名簿</h2><button class="btn" id="closeRoster" type="button">閉じる</button></div>
+        <input id="q" type="search" placeholder="名前・役職・できることで探す" aria-label="社員を検索">
+      </div>
+      <div class="drawer-list" id="rosterList"></div>
+    </aside>
+  </main>
+
+  <nav class="rooms" id="rooms" aria-label="部屋に移動"></nav>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const DATA = /*__DATA__*/null;
+const D = DATA || { office: { name: "AI OFFICE", owner: "", tagline: "" }, depts: {}, members: [], stats: { skills: 0, agents: 0 } };
+const NS = "http://www.w3.org/2000/svg";
+const TW = 24, TH = 12, U = 26.833;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const P = (x, y, z = 0) => [(x - y) * TW, (x + y) * TH - z];
+const pts = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+const poly = (a, c, ex = "") => `<polygon points="${pts(a)}" class="${c}" ${ex}/>`;
+function rng(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+function hash(str) { let h = 2166136261; for (const ch of str) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ---------- 部屋 ---------- */
+const ROOMS = [
+  { id: "work", name: "執務室", en: "WORK AREA", r: [0, 0, 22, 15], fl: "fl-work", pat: "grid", depts: ["strategy", "creative", "ops", "dev", "newcomer"] },
+  { id: "library", name: "資料室", en: "LIBRARY", r: [22, 0, 30, 9], fl: "fl-lib", pat: "planks", depts: ["library"] },
+  { id: "seminar", name: "セミナールーム", en: "SEMINAR", r: [30, 0, 40, 11], fl: "fl-sem", depts: ["seminar"] },
+  { id: "booth", name: "1on1ブース", en: "1on1", r: [22, 9, 30, 15], fl: "fl-booth", depts: ["oneonone"] },
+  { id: "meeting", name: "商談スペース", en: "MEETING", r: [30, 11, 40, 19], fl: "fl-meet", pat: "grid", depts: ["meeting"] },
+  { id: "lounge", name: "ラウンジ", en: "LOUNGE", r: [0, 15, 30, 28], fl: "fl-lounge", pat: "planks", depts: ["lounge"] },
+  { id: "entrance", name: "エントランス", en: "ENTRANCE", r: [30, 19, 40, 28], fl: "fl-ent", pat: "grid", depts: ["reception"] },
+];
+
+/* ---------- 描画部品 ---------- */
+const items = []; // {k, s}
+const add = (k, s) => items.push({ k, s });
+function boxS(x, y, z, w, d, h, c) {
+  const [t, l, r] = c;
+  return poly([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)], l) +
+    poly([P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x + w, y, z + h)], r) +
+    poly([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)], t);
+}
+const C = {
+  desk: ["desk-t", "desk-l", "desk-r"], wood: ["wood-t", "wood-l", "wood-r"], dark: ["dark-t", "dark-l", "dark-r"],
+  chair: ["chair2", "chair", "chair"], sofa: ["sofa-t", "sofa-l", "sofa-r"], teal: ["teal-t", "teal-l", "teal-r"],
+  pot: ["pot", "pot", "pot-r"], green: ["green-t", "dark-l", "dark-r"],
+};
+function box(x, y, z, w, d, h, c, dk = 0) { const k = x + w / 2 + y + d / 2 + dk; add(k, boxS(x, y, z, w, d, h, c)); return k; }
+function faceY(y, x0, x1, z0, z1, c, ex = "") { return poly([P(x0, y, z0), P(x1, y, z0), P(x1, y, z1), P(x0, y, z1)], c, ex); }
+function faceX(x, y0, y1, z0, z1, c, ex = "") { return poly([P(x, y0, z0), P(x, y1, z0), P(x, y1, z1), P(x, y0, z1)], c, ex); }
+const M_FLOOR = "matrix(.894,.447,-.894,.447,", M_WALLY = "matrix(.894,.447,0,1,", M_WALLX = "matrix(.894,-.447,0,1,";
+function textOn(m, at, txt, size, cls, anchor = "start") { const [sx, sy] = at; return `<text transform="${m}${sx.toFixed(1)},${sy.toFixed(1)})" font-size="${size}" class="${cls}" text-anchor="${anchor}">${esc(txt)}</text>`; }
+
+function chair(x, y, back, k) { // back: "n"=背もたれが奥, "s"=手前
+  let s = boxS(x - .25, y - .25, 0, .5, .5, 10, C.chair);
+  s += back === "n" ? boxS(x - .25, y - .32, 10, .5, .1, 14, C.chair) : boxS(x - .25, y + .22, 10, .5, .1, 14, C.chair);
+  add(k, s);
+}
+function plant(x, y, big = false, k) {
+  const h = big ? 16 : 12;
+  let s = boxS(x - .3, y - .3, 0, .6, .6, h, C.pot);
+  const [cx, cy] = P(x, y, h + (big ? 26 : 16));
+  const r = big ? 15 : 11;
+  s += `<circle cx="${cx - r * .55}" cy="${cy + r * .25}" r="${r * .75}" class="plant-b"/><circle cx="${cx + r * .6}" cy="${cy + r * .2}" r="${r * .7}" class="plant-b"/>`;
+  s += `<circle cx="${cx}" cy="${cy - r * .35}" r="${r * .85}" class="plant-a"/><circle cx="${cx - r * .3}" cy="${cy + r * .45}" r="${r * .6}" class="plant-a"/><circle cx="${cx + r * .35}" cy="${cy + r * .5}" r="${r * .55}" class="plant-a"/>`;
+  if (big) s += `<circle cx="${cx + r * .1}" cy="${cy - r * 1.1}" r="${r * .6}" class="plant-b"/>`;
+  add(k ?? x + y, s);
+}
+function laptop(x, y, k) { // 人は奥（y小）に座り、こちらに背面を向けたノートPC
+  let s = boxS(x - .26, y - .16, 18, .52, .34, 1.2, C.dark);
+  s += faceY(y + .18, x - .26, x + .26, 19, 29, "lid");
+  const [cx, cy] = P(x, y + .18, 24.5); s += `<circle cx="${cx}" cy="${cy}" r="1.6" class="lid-dot"/>`;
+  add(k, s);
+}
+function pool(x, y, r) { const [cx, cy] = P(x, y); return `<ellipse cx="${cx}" cy="${cy}" rx="${r * 34}" ry="${r * 17}" fill="url(#pool)"/>`; }
+
+/* ---------- 人物 ---------- */
+const SKIN = ["#F5D6C2", "#EEC4A6", "#DDA982", "#C18A62", "#9A6544", "#F1CDB4"];
+const HAIR = ["#1D1916", "#2E241E", "#4A3324", "#6E4A2E", "#A9774A", "#2B2F3A", "#C6A06C", "#5A5F6A"];
+const TOPS = ["#2A55F0", "#F0642A", "#19A07A", "#F2BD3D", "#E25875", "#5D4AD8", "#2C3644", "#EEEEEE", "#7DB2D8", "#9A6A4B", "#111720", "#8DBF5A", "#D9D2C5", "#3F7FA8"];
+const PANTS = ["#2B3340", "#3B4D79", "#6A5A49", "#1C2027", "#8A8E96", "#3D5A48"];
+const STYLES = ["short", "side", "bob", "long", "bun", "curly", "cap", "beanie", "buzz", "pony"];
+const TOPTYPES = ["hoodie", "tee", "crew", "shirt", "cardigan", "hoodie", "tee"];
+const ACCS = ["none", "none", "glasses", "none", "headphones", "glasses", "none"];
+function lookFor(name, over = {}) {
+  const r = rng(hash(name));
+  const pick = a => a[Math.floor(r() * a.length)];
+  return Object.assign({ skin: pick(SKIN), hair: pick(HAIR), style: pick(STYLES), top: pick(TOPS), topType: pick(TOPTYPES), pants: pick(PANTS), acc: pick(ACCS), cap: pick(TOPS) }, over);
+}
+function shade(hex, f) { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(v * f)))); return "#" + c.map(v => v.toString(16).padStart(2, "0")).join(""); }
+
+function hairBack(L) { // 頭の後ろに来る髪（正面向き用）
+  const h = L.hair;
+  if (L.style === "long") return `<path d="M-11 -34 C-13 -56 -7 -61 0 -61 C7 -61 13 -56 11 -34Z" fill="${h}"/>`;
+  if (L.style === "bob") return `<path d="M-11.2 -42 C-13 -56 -7 -61 0 -61 C7 -61 13 -56 11.2 -42Z" fill="${h}"/>`;
+  if (L.style === "pony") return `<path d="M7 -55 C14 -53 14 -44 10 -38 C9 -44 8 -49 5 -52Z" fill="${h}"/>`;
+  return "";
+}
+function hairFront(L) {
+  const h = L.hair, c = L.cap;
+  switch (L.style) {
+    case "short": return `<path d="M-10 -48 C-11 -58 -5 -61 0 -61 C6 -61 11 -58 10 -48 C9 -53 6 -55 1 -55 C-4 -55 -8 -53 -10 -48Z" fill="${h}"/>`;
+    case "side": return `<path d="M-10 -47 C-11 -58 -4 -61 1 -61 C7 -61 11 -57 10 -48 C8 -52 4 -53 -2 -56 C-4 -52 -8 -50 -10 -47Z" fill="${h}"/>`;
+    case "bob": return `<path d="M-9.6 -49 C-10 -58 -4 -60 0 -60 C5 -60 10 -58 9.6 -49 C7 -53 3 -54 -1 -54 C-5 -54 -8 -52 -9.6 -49Z" fill="${h}"/>`;
+    case "long": return `<path d="M-9.6 -48 C-10 -58 -4 -60.5 0 -60.5 C4 -60.5 10 -58 9.6 -48 C8 -54 3 -56 0 -55 C-3 -56 -8 -54 -9.6 -48Z" fill="${h}"/>`;
+    case "pony": return `<path d="M-10 -48 C-11 -58 -5 -61 0 -61 C6 -61 11 -58 10 -48 C8 -54 3 -55 -2 -55 C-6 -54 -9 -52 -10 -48Z" fill="${h}"/>`;
+    case "bun": return `<circle cx="0" cy="-62" r="4.4" fill="${h}"/><path d="M-10 -48 C-11 -58 -5 -61 0 -61 C6 -61 11 -58 10 -48 C9 -53 6 -55 1 -55 C-4 -55 -8 -53 -10 -48Z" fill="${h}"/>`;
+    case "curly": return [[-8, -53, 4], [-4, -57, 4.5], [1, -58.5, 4.5], [6, -56, 4.2], [9, -51.5, 3.6], [-9.6, -48.5, 3]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${h}"/>`).join("");
+    case "cap": return `<path d="M-10.2 -50 C-10.2 -59 -5 -61.5 0 -61.5 C5 -61.5 10.2 -59 10.2 -50Z" fill="${c}"/><path d="M-11 -50.5 Q0 -47 11 -50.5 L11 -49 Q0 -45.6 -11 -49Z" fill="${shade(c, .7)}"/>`;
+    case "beanie": return `<path d="M-10.4 -50 C-10.4 -60 -5 -63 0 -63 C5 -63 10.4 -60 10.4 -50Z" fill="${c}"/><rect x="-10.8" y="-52.5" width="21.6" height="4.2" rx="2" fill="${shade(c, .78)}"/>`;
+    case "buzz": return `<path d="M-9.6 -50 C-9.6 -58 -5 -59.5 0 -59.5 C5 -59.5 9.6 -58 9.6 -50 C7 -53 -7 -53 -9.6 -50Z" fill="${h}" opacity=".85"/>`;
+  }
+  return "";
+}
+function headBack(L) { // 後ろ姿の頭
+  const h = L.hair, c = L.cap;
+  let s = `<circle cx="0" cy="-49" r="9.6" fill="${L.style === "buzz" ? shade(L.skin, .92) : h}"/>`;
+  if (L.style === "buzz") s += `<path d="M-9.6 -50 C-9.6 -58 -5 -59.5 0 -59.5 C5 -59.5 9.6 -58 9.6 -50 L9 -46 C4 -44 -4 -44 -9 -46Z" fill="${h}" opacity=".8"/>`;
+  if (L.style === "long") s += `<path d="M-11 -34 C-13 -56 -7 -61 0 -61 C7 -61 13 -56 11 -34Z" fill="${h}"/>`;
+  if (L.style === "bob") s += `<path d="M-11.2 -42 C-13 -56 -7 -61 0 -61 C7 -61 13 -56 11.2 -42Z" fill="${h}"/>`;
+  if (L.style === "pony") s += `<path d="M-2.5 -52 C-3 -44 -2 -38 0 -35 C2 -38 3 -44 2.5 -52Z" fill="${shade(h, .85)}"/>`;
+  if (L.style === "bun") s += `<circle cx="0" cy="-59" r="4.6" fill="${shade(h, .85)}"/>`;
+  if (L.style === "cap") s += `<path d="M-10.2 -50 C-10.2 -59 -5 -61.5 0 -61.5 C5 -61.5 10.2 -59 10.2 -50Z" fill="${c}"/><rect x="-4" y="-51" width="8" height="2" rx="1" fill="${shade(c, .7)}"/>`;
+  if (L.style === "beanie") s += `<path d="M-10.4 -50 C-10.4 -60 -5 -63 0 -63 C5 -63 10.4 -60 10.4 -50Z" fill="${c}"/><rect x="-10.8" y="-52.5" width="21.6" height="4.2" rx="2" fill="${shade(c, .78)}"/>`;
+  if (L.acc === "headphones") s += `<path d="M-10.5 -49 C-11 -63 11 -63 10.5 -49" fill="none" stroke="#1E232B" stroke-width="2"/><rect x="-12.6" y="-52" width="4" height="7" rx="1.8" fill="#1E232B"/><rect x="8.6" y="-52" width="4" height="7" rx="1.8" fill="#1E232B"/>`;
+  return s;
+}
+function torso(L, back) {
+  const t = L.top, d = shade(t, .82);
+  let s = `<path d="M-9 -22 C-10 -34 -9 -38.5 -5.5 -39.5 L5.5 -39.5 C9 -38.5 10 -34 9 -22Z" fill="${t}"/>`;
+  if (back) {
+    if (L.topType === "hoodie") s += `<path d="M-7 -39.5 C-8 -33 -4 -30 0 -30 C4 -30 8 -33 7 -39.5Z" fill="${d}"/>`;
+    return s;
+  }
+  switch (L.topType) {
+    case "hoodie": s += `<path d="M-6 -39.5 Q0 -35 6 -39.5 Q4 -42.5 0 -42.5 Q-4 -42.5 -6 -39.5Z" fill="${d}"/><path d="M-2 -37 V-32 M2 -37 V-32" stroke="#F4F4F4" stroke-width=".9" stroke-linecap="round"/><path d="M-5 -27 H5" stroke="${d}" stroke-width="1.2"/>`; break;
+    case "tee": s += `<path d="M-3.2 -39.5 Q0 -36 3.2 -39.5Z" fill="${L.skin}"/>`; break;
+    case "crew": s += `<path d="M-3.5 -39.5 Q0 -36.5 3.5 -39.5" fill="none" stroke="${d}" stroke-width="1.6"/><path d="M-9 -24 H9" stroke="${d}" stroke-width="1.6"/>`; break;
+    case "shirt": s += `<path d="M-3.4 -39.5 L3.4 -39.5 L3 -22 L-3 -22Z" fill="#F2F2F2"/><path d="M-3.4 -39.5 L-1 -34 M3.4 -39.5 L1 -34" stroke="${d}" stroke-width="1.2"/>`; break;
+    case "cardigan": s += `<path d="M-2.6 -39.5 L2.6 -39.5 L0.6 -22 L-0.6 -22Z" fill="#EDE7DD"/><circle cx="-1.6" cy="-31" r=".7" fill="${d}"/><circle cx="-1.4" cy="-26" r=".7" fill="${d}"/>`; break;
+  }
+  return s;
+}
+// pose: stand | sit | walk / face: front | back / act: typing | talk | read | idle | present
+function personSVG(L, pose, face, act) {
+  const back = face === "back";
+  const sit = pose === "sit";
+  const sh = sit ? 8 : 0;
+  let s = `<ellipse cx="0" cy="0" rx="10" ry="4.6" class="shadow"/>`;
+  if (!sit) {
+    s += `<g class="ll"><rect x="-6" y="-21" width="5" height="19" rx="2" fill="${L.pants}"/><rect x="-7" y="-3.4" width="6.5" height="3.6" rx="1.6" fill="#F3F3F1"/></g>`;
+    s += `<g class="lr"><rect x="1" y="-21" width="5" height="19" rx="2" fill="${L.pants}"/><rect x=".5" y="-3.4" width="6.5" height="3.6" rx="1.6" fill="#F3F3F1"/></g>`;
+  } else {
+    s += `<rect x="-8.5" y="-23" width="17" height="6" rx="3" fill="${L.pants}" transform="translate(0,${sh})"/>`;
+  }
+  s += `<g transform="translate(0,${sh})"><g class="up">`;
+  if (!back) s += hairBack(L);
+  s += torso(L, back);
+  // 腕
+  const t = L.top;
+  if (act === "typing" && !back) {
+    s += `<g class="hl"><path d="M-8.5 -36 Q-11 -28 -5 -24" fill="none" stroke="${t}" stroke-width="4.4" stroke-linecap="round"/><circle cx="-4.6" cy="-23.6" r="2.2" fill="${L.skin}"/></g>`;
+    s += `<g class="hr"><path d="M8.5 -36 Q11 -28 5 -24" fill="none" stroke="${t}" stroke-width="4.4" stroke-linecap="round"/><circle cx="4.6" cy="-23.6" r="2.2" fill="${L.skin}"/></g>`;
+  } else if (act === "present" && !back) {
+    s += `<g class="hl"><path d="M-8.5 -36 Q-11.5 -30 -11 -24" fill="none" stroke="${t}" stroke-width="4.4" stroke-linecap="round"/><circle cx="-11" cy="-23" r="2.2" fill="${L.skin}"/></g>`;
+    s += `<g class="hr"><path d="M8.5 -36 Q14 -40 16 -46" fill="none" stroke="${t}" stroke-width="4.4" stroke-linecap="round"/><circle cx="16.4" cy="-47" r="2.2" fill="${L.skin}"/></g>`;
+  } else if (act === "read" && !back) {
+    s += `<g class="hl"><path d="M-8.5 -36 Q-11 -29 -4 -27" fill="none" stroke="${t}" stroke-width="4.4" stroke-linecap="round"/></g><g class="hr"><path d="M8.5 -36 Q11 -29 4 -27" fill="none" stroke="${t}" stroke-width="4.4" stroke-linecap="round"/></g>`;
+    s += `<path d="M-6 -33 L0 -31 L6 -33 L6 -25 L0 -23.5 L-6 -25Z" fill="#F7F4EE" stroke="#C9C2B6" stroke-width=".6"/><path d="M0 -31 V-23.5" stroke="#C9C2B6" stroke-width=".6"/>`;
+  } else {
+    const swing = act === "talk" && !back;
+    s += `<g class="hl"><path d="M-8.5 -36 Q-11.5 -30 -11 -24" fill="none" stroke="${t}" stroke-width="4.4" stroke-linecap="round"/><circle cx="-11" cy="-23" r="2.2" fill="${L.skin}"/></g>`;
+    s += swing ? `<g class="hr"><path d="M8.5 -36 Q13 -32 11 -27" fill="none" stroke="${t}" stroke-width="4.4" stroke-linecap="round"/><circle cx="10.6" cy="-26.4" r="2.2" fill="${L.skin}"/></g>`
+      : `<g class="hr"><path d="M8.5 -36 Q11.5 -30 11 -24" fill="none" stroke="${t}" stroke-width="4.4" stroke-linecap="round"/><circle cx="11" cy="-23" r="2.2" fill="${L.skin}"/></g>`;
+  }
+  // 首と頭
+  s += `<rect x="-2.2" y="-43" width="4.4" height="4.5" fill="${shade(L.skin, .93)}"/>`;
+  if (back) { s += headBack(L); }
+  else {
+    s += `<circle cx="-9.4" cy="-48" r="1.9" fill="${L.skin}"/><circle cx="9.4" cy="-48" r="1.9" fill="${L.skin}"/><circle cx="0" cy="-49" r="9.5" fill="${L.skin}"/>`;
+    s += `<ellipse cx="-3.3" cy="-48.4" rx="1.1" ry="1.45" fill="#1E1A18"/><ellipse cx="3.3" cy="-48.4" rx="1.1" ry="1.45" fill="#1E1A18"/>`;
+    s += `<circle cx="-5.6" cy="-45.4" r="1.6" fill="#E77D6C" opacity=".22"/><circle cx="5.6" cy="-45.4" r="1.6" fill="#E77D6C" opacity=".22"/>`;
+    s += act === "talk" ? `<ellipse cx="0" cy="-44.2" rx="1.5" ry="1" fill="#8A3F35"/>` : `<path d="M-1.8 -44.6 Q0 -43.2 1.8 -44.6" fill="none" stroke="#8A3F35" stroke-width=".9" stroke-linecap="round"/>`;
+    s += hairFront(L);
+    if (L.acc === "glasses") s += `<g fill="none" stroke="#1E232B" stroke-width="1"><circle cx="-3.4" cy="-48.4" r="2.7"/><circle cx="3.4" cy="-48.4" r="2.7"/><path d="M-.7 -48.6 H.7"/></g>`;
+    if (L.acc === "headphones") s += `<path d="M-10.5 -49 C-11 -63 11 -63 10.5 -49" fill="none" stroke="#1E232B" stroke-width="2"/><rect x="-12.6" y="-52" width="4" height="7" rx="1.8" fill="#1E232B"/><rect x="8.6" y="-52" width="4" height="7" rx="1.8" fill="#1E232B"/>`;
+  }
+  s += `</g></g>`;
+  return s;
+}
+
+/* ---------- 建物 ---------- */
+const H = 96;
+let base = "", over = "";
+// 床の厚み
+base += poly([P(0, 28, 0), P(40, 28, 0), P(40, 28, -14), P(0, 28, -14)], "slab-a");
+base += poly([P(40, 0, 0), P(40, 28, 0), P(40, 28, -14), P(40, 0, -14)], "slab-b");
+// 床
+for (const rm of ROOMS) {
+  const [x0, y0, x1, y1] = rm.r, q = [P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)];
+  base += poly(q, rm.fl);
+  if (rm.pat) base += poly(q, "", `fill="url(#${rm.pat})"`);
+}
+base += poly([P(1.4, 16.8), P(8.4, 16.8), P(8.4, 21.4), P(1.4, 21.4)], "rug");
+base += poly([P(36.4, 26.6), P(39.6, 26.6), P(39.6, 28), P(36.4, 28)], "mat");
+base += textOn(M_FLOOR, P(36.75, 27.55), "WELCOME", 10, "decal");
+// 夜の照明だまり
+[[11, 2.6, 4], [11, 6.2, 4], [11, 9.8, 4], [11, 13.4, 4], [5, 19.5, 3], [25.5, 17, 2.6], [35, 14.6, 3], [35.2, 23, 2.6], [26, 7, 2.4], [26, 12, 1.8], [35, 5.5, 3], [14.2, 22.2, 2.6]].forEach(([x, y, r]) => base += pool(x, y, r));
+// 部屋の名前（床に描いた文字）
+for (const rm of ROOMS) {
+  const [x0, , , y1] = rm.r;
+  base += textOn(M_FLOOR, P(x0 + .5, y1 - .35), rm.en, 11, "decal") + textOn(M_FLOOR, P(x0 + .5, y1 - .95), rm.name, 13, "decal-jp");
+}
+// 奥の壁
+let wall = "";
+wall += poly([P(0, 0, 0), P(40, 0, 0), P(40, 0, H), P(0, 0, H)], "wall-a");
+wall += poly([P(0, 0, 0), P(0, 28, 0), P(0, 28, H), P(0, 0, H)], "wall-b");
+wall += poly([P(-.4, -.4, H), P(40, -.4, H), P(40, 0, H), P(0, 0, H)], "wall-top");
+wall += poly([P(-.4, -.4, H), P(0, 0, H), P(0, 28, H), P(-.4, 28, H)], "wall-top");
+wall += poly([P(-.4, 28, 0), P(0, 28, 0), P(0, 28, H), P(-.4, 28, H)], "wall-end");
+wall += poly([P(40, -.4, 0), P(40, 0, 0), P(40, 0, H), P(40, -.4, H)], "wall-end");
+// 窓と街並み
+const R = rng(7);
+function windowY(x0, x1) {
+  let s = faceY(0, x0, x1, 22, 84, "sky");
+  for (let x = x0; x < x1 - .2;) { const w = .5 + R() * .9, hgt = 30 + R() * 36; const xe = Math.min(x + w, x1); s += faceY(0, x, xe, 22, 22 + hgt * .55, R() > .5 ? "bldg" : "bldg2"); for (let i = 0; i < 3; i++) if (R() > .45) { const lx = x + R() * (xe - x - .12); const lz = 25 + R() * hgt * .45; s += faceY(0, lx, lx + .1, lz, lz + 2.4, "citylight"); } x = xe + .05; }
+  s += faceY(0, x0, x1, 22, 84, "frame");
+  for (let x = x0 + 1.5; x < x1 - .1; x += 1.5) { const a = P(x, 0, 22), b = P(x, 0, 84); s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="mull"/>`; }
+  return s;
+}
+function windowX(y0, y1) {
+  let s = faceX(0, y0, y1, 22, 84, "sky");
+  for (let y = y0; y < y1 - .2;) { const w = .5 + R() * .9, hgt = 30 + R() * 36; const ye = Math.min(y + w, y1); s += faceX(0, y, ye, 22, 22 + hgt * .55, R() > .5 ? "bldg" : "bldg2"); for (let i = 0; i < 3; i++) if (R() > .45) { const ly = y + R() * (ye - y - .12); const lz = 25 + R() * hgt * .45; s += faceX(0, ly, ly + .1, lz, lz + 2.4, "citylight"); } y = ye + .05; }
+  s += faceX(0, y0, y1, 22, 84, "frame");
+  for (let y = y0 + 1.5; y < y1 - .1; y += 1.5) { const a = P(0, y, 22), b = P(0, y, 84); s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="mull"/>`; }
+  return s;
+}
+wall += windowY(.7, 6.7) + windowY(7.4, 13.4) + windowY(14.1, 20.1) + windowX(.7, 6.7) + windowX(7.4, 13.4);
+// セミナーのスクリーン
+wall += faceY(0, 31.6, 38.4, 28, 80, "screen");
+wall += faceY(0, 32.2, 35.6, 70, 74, "screen-acc");
+[[32.2, 33.6, 58], [32.2, 36.8, 50], [32.2, 35.4, 42]].forEach(([a, b, z]) => wall += faceY(0, a, b, z, z + 3.2, "screen-ink"));
+for (let i = 0; i < 5; i++) { const x = 32.4 + i * 1.2; wall += faceY(0, x, x + .5, 34, 36 + [6, 10, 14, 19, 25][i], "screen-acc"); }
+wall += textOn(M_WALLY, P(36.2, 0, 70.5), "AI活用ロードマップ", 8, "screen-ink");
+// ネオンサイン
+// 壁から少し浮いた黒い切り文字：奥に厚み（側面）を重ね、手前に本体を置く
+// 名簿の office.division（部署名など）があれば、社名の右に小さく並べる
+const DIV = (D.office.division || "").trim();
+// 社名（36px）は約7.9マス、部署名（15px）は約4.4マスの長さ。窓（y=13.4）にかからないよう詰めて並べる
+const SY = DIV ? 27.4 : 25.6;
+const emboss = (at, txt, size, depth = 3) => { let s = ""; for (let d = depth; d >= 1; d--) s += textOn(M_WALLX, [at[0] + d * .9, at[1] + d * .7], txt, size, "sign-edge"); return s + textOn(M_WALLX, at, txt, size, "sign"); };
+wall += faceX(0, SY + .6, DIV ? 13.7 : 17.2, 34, 82, "sign-plate");
+wall += emboss(P(0, SY, 58), "AIの先駆社", 36);
+if (DIV) {
+  wall += faceX(0, 19.0, 18.88, 52, 70, "sign-cap");
+  wall += emboss(P(0, 18.45, 57), DIV, 15, 1);
+}
+// 下線と小さな行は社名の書き出しにそろえる。手前の観葉植物にかからない高さに置く
+wall += faceX(0, SY, SY - 1.5, 50, 52.4, "sign-bar");
+wall += textOn(M_WALLX, P(0, SY, 40), "JUST SHIP IT", 10, "sign-cap");
+
+/* ---------- 家具 ---------- */
+// 資料室の本棚（奥の壁ぞい）
+function shelf(x0, x1, y, h) {
+  let s = boxS(x0, y, 0, x1 - x0, .7, h, C.wood);
+  const RR = rng(Math.round(x0 * 100 + y));
+  const cols = ["#C0573E", "#2F5F8A", "#E1B04A", "#3E7D5A", "#7A4E8C", "#D9D3C6", "#2B3340", "#C97B3A"];
+  for (let z = 6; z < h - 8; z += 14) { s += faceY(y + .7, x0 + .05, x1 - .05, z - 1.5, z, "wood-r"); for (let x = x0 + .12; x < x1 - .2;) { const w = .08 + RR() * .12, bh = 7 + RR() * 4; s += faceY(y + .7, x, x + w, z, z + bh, "book", `fill="${cols[Math.floor(RR() * cols.length)]}"`); x += w + .02; } }
+  return s;
+}
+add(22.4 + 3.6 + .55, shelf(22.4, 29.6, .2, 76));
+box(23, 4.4, 0, 4, .6, 34, C.wood);
+// 資料室の閲覧テーブル
+const libTable = box(23.8, 6.5, 0, 4.4, 1.1, 18, C.desk);
+box(29.0, 5.8, 0, .9, .9, 12, C.teal);  // 1人がけソファ
+// セミナー：受講者の机
+const semDesks = [];
+for (const [row, y] of [[0, 3.8], [1, 6.9]]) for (let i = 0; i < 3; i++) { const x = 31.4 + i * 2.6; semDesks.push({ x: x + .8, y, k: box(x, y, 0, 1.6, .6, 18, C.desk) }); }
+box(35.6, 1.2, 0, .8, .5, 30, C.dark); // 演台
+// 1on1
+const boothTable = box(25.7, 11.6, 0, 1, 1, 18, C.wood);
+// 商談テーブル
+const meetTable = box(32, 14, 0, 6, 1.3, 18, C.desk);
+// ラウンジ
+const sofaBack = box(2, 17, 0, 5.6, .5, 26, C.sofa, -.4);
+const sofaSeat = box(2, 17.5, 0, 5.6, 1, 12, C.sofa);
+box(1.6, 17, 0, .4, 1.5, 18, C.sofa); box(7.6, 17, 0, .4, 1.5, 18, C.sofa);
+box(3, 19.7, 0, 3.6, .8, 10, C.wood);
+add(9 + 19.6, (() => { const [cx, cy] = P(9, 19.6, 6); return `<ellipse cx="${cx}" cy="${cy}" rx="17" ry="11" class="teal-l"/><ellipse cx="${cx - 2}" cy="${cy - 4}" rx="12" ry="7" class="teal-t"/>`; })());
+add(10.6 + 21, (() => { const [cx, cy] = P(10.6, 21, 6); return `<ellipse cx="${cx}" cy="${cy}" rx="17" ry="11" class="sofa-l"/><ellipse cx="${cx - 2}" cy="${cy - 4}" rx="12" ry="7" class="sofa-t"/>`; })());
+// 卓球台
+add(14.25 + 22.2, boxS(12, 21, 0, 4.5, 2.4, 18, C.green) + (() => { const a = P(14.25, 21, 19), b = P(14.25, 23.4, 19), a2 = P(14.25, 21, 24), b2 = P(14.25, 23.4, 24); return `<polygon points="${pts([a, b, b2, a2])}" class="net" /><line x1="${P(12, 22.2, 18.2)[0]}" y1="${P(12, 22.2, 18.2)[1]}" x2="${P(16.5, 22.2, 18.2)[0]}" y2="${P(16.5, 22.2, 18.2)[1]}" class="net"/>`; })());
+// カフェカウンター
+const barK = box(22, 16, 0, 7, .9, 28, C.wood);
+add(barK + .01, boxS(22.6, 16.2, 28, .6, .5, 14, C.dark) + boxS(27.6, 16.3, 28, .3, .3, 4, C.pot) + boxS(28.1, 16.3, 28, .3, .3, 4, C.pot));
+[23.6, 25.1, 26.6].forEach(x => box(x - .2, 17.4, 0, .4, .4, 16, C.dark));
+// 大テーブル（空席）
+box(16.6, 25.2, 0, 4.8, 1, 18, C.desk);
+[17.4, 19, 20.6].forEach(x => chair(x, 26.6, "s", x + 26.6));
+// エントランス
+const counterK = box(33, 22, 0, 4.6, 1, 26, C.dark);
+add(counterK + .02, textOn(M_WALLY, P(33.6, 23, 9), "AI OFFICE", 13, "logo"));
+box(30.8, 26.4, 0, 2.4, .6, 12, C.teal);
+// 執務室：収納と複合機
+box(.1, 7.1, 0, .7, 1.2, 34, C.desk); box(.15, 7.25, 34, .6, .9, 8, C.dark);
+// 植物
+plant(.7, .7, true); plant(21.2, .8, true); plant(.8, 14.3); plant(8.4, 16.3); plant(.9, 27.2); plant(29.3, 27.2, true); plant(29.3, 18.4);
+plant(30.7, 20.2); plant(39.3, 20.2, true); plant(39.3, 11.8); plant(39.3, 10.2); plant(29.4, 8.3); plant(29.3, 14.3); plant(21.3, 26.9);
+
+// ガラスの間仕切り（1マスずつ区切って重なり順を正しくする）
+function glassX(x, y0, y1, gap = []) { for (let y = y0; y < y1 - 1e-6; y += 1) { const ye = Math.min(y + 1, y1); if (gap.some(([a, b]) => y >= a - 1e-6 && ye <= b + 1e-6)) continue; add(x + (y + ye) / 2 + .02, faceX(x, y, ye, 0, 62, "glass") + `<line x1="${P(x, y, 62)[0]}" y1="${P(x, y, 62)[1]}" x2="${P(x, ye, 62)[0]}" y2="${P(x, ye, 62)[1]}" class="glass-edge"/>`); } }
+function glassY(y, x0, x1, gap = []) { for (let x = x0; x < x1 - 1e-6; x += 1) { const xe = Math.min(x + 1, x1); if (gap.some(([a, b]) => x >= a - 1e-6 && xe <= b + 1e-6)) continue; add(y + (x + xe) / 2 + .02, faceY(y, x, xe, 0, 62, "glass") + `<line x1="${P(x, y, 62)[0]}" y1="${P(x, y, 62)[1]}" x2="${P(xe, y, 62)[0]}" y2="${P(xe, y, 62)[1]}" class="glass-edge"/>`); } }
+glassX(22, 0, 9, [[6, 8]]); glassX(22, 9, 15); glassY(9, 22, 30); glassX(30, 0, 11);
+glassY(11, 30, 40, [[31, 33]]); glassY(15, 22, 30, [[23, 25]]); glassX(30, 11, 19, [[16, 18]]); glassY(19, 30, 40, [[37, 39]]);
+
+/* ---------- 座席 ---------- */
+// 執務室の机の島（人は机の奥に座ってこちらを向く）
+const SEATS = {};
+const ROW_Y = { strategy: 2.2, creative: 5.8, ops: 9.4, dev: 13.0 };
+const DESK_X = i => 1.2 + i * 1.85;
+const TEAM_EN = {};
+function deskRow(dept, y0, idxs) {
+  return idxs.map(i => {
+    const x = DESK_X(i);
+    const k = box(x, y0, 0, 1.5, .85, 18, C.desk);
+    laptop(x + .75, y0 + .4, k + .01);
+    chair(x + .75, y0 - .45, "n", k - .03);
+    return { x: x + .75, y: y0 - .3, pose: "sit", face: "front", act: "typing", k: k - .02 };
+  });
+}
+const counts = {}; D.members.forEach(m => counts[m.dept] = (counts[m.dept] || 0) + 1);
+for (const dept of ["strategy", "creative", "ops"]) {
+  const n = Math.min(11, Math.max(counts[dept] || 0, 6) + ((counts[dept] || 0) < 11 ? 1 : 0));
+  SEATS[dept] = deskRow(dept, ROW_Y[dept], [...Array(n).keys()]);
+}
+SEATS.dev = deskRow("dev", ROW_Y.dev, [0, 1, 2, 3, 4]);
+SEATS.newcomer = deskRow("newcomer", ROW_Y.dev, [6, 7, 8, 9]);
+base += textOn(M_FLOOR, P(DESK_X(6) + .1, ROW_Y.dev + 1.55), "NEW HIRES  ようこそ", 9, "decal");
+// チームの床サイン
+for (const [dept, y] of Object.entries(ROW_Y)) { const d = D.depts[dept]; if (d) base += textOn(M_FLOOR, P(1.25, y + 1.5), `${d.en}  ${d.label}`, 9, "decal"); }
+
+SEATS.library = [
+  { x: 24.6, y: 6.15, pose: "sit", face: "front", act: "read", k: libTable - .02, chair: "n" },
+  { x: 26.0, y: 6.15, pose: "sit", face: "front", act: "typing", k: libTable - .02, chair: "n", laptop: true },
+  { x: 27.4, y: 6.15, pose: "sit", face: "front", act: "read", k: libTable - .02, chair: "n" },
+  { x: 29.45, y: 6.25, pose: "sit", face: "front", act: "read", k: 29.45 + 6.25 + .05 },
+  { walk: [[23.3, 1.6], [25.6, 1.6], [28.6, 1.6], [28.6, 3.4], [23.3, 3.4]], act: "read" },
+  { walk: [[28.6, 8.3], [23.1, 8.3], [23.1, 5.9]], act: "idle" },
+];
+SEATS.seminar = [
+  { walk: [[34.1, 1.7], [37.4, 1.7]], act: "present", pause: [3, 6] },
+  ...semDesks.map(d => ({ x: d.x, y: d.y + 1.05, pose: "sit", face: "back", act: "idle", k: d.k + .02, chair: "s" })),
+];
+SEATS.oneonone = [
+  { x: 25.6, y: 11.2, pose: "sit", face: "front", act: "talk", k: boothTable - .02, chair: "n" },
+  { x: 26.7, y: 13.1, pose: "sit", face: "back", act: "talk", k: boothTable + .02, chair: "s" },
+];
+SEATS.meeting = [33.2, 35, 36.8].map(x => ({ x, y: 13.55, pose: "sit", face: "front", act: "talk", k: meetTable - .02, chair: "n" }));
+SEATS.lounge = [
+  { x: 3.5, y: 17.95, pose: "sit", face: "front", act: "talk", k: sofaSeat + .01 },
+  { x: 5.7, y: 17.95, pose: "sit", face: "front", act: "talk", k: sofaSeat + .02 },
+  { x: 25.1, y: 15.55, pose: "stand", face: "front", act: "idle", k: barK - .05 },
+  { walk: [[11, 20.2], [17.3, 20.2], [17.3, 24.1], [11, 24.1]], act: "idle" },
+  { x: 9.1, y: 19.9, pose: "sit", face: "front", act: "read", k: 9 + 19.6 + .05 },
+  { x: 10.7, y: 21.3, pose: "sit", face: "front", act: "typing", k: 10.6 + 21 + .05 },
+];
+SEATS.reception = [
+  { x: 34.3, y: 21.55, pose: "stand", face: "front", act: "idle", k: counterK - .05 },
+  { x: 36.4, y: 21.55, pose: "stand", face: "front", act: "talk", k: counterK - .05 },
+  { walk: [[38.4, 24.4], [31.6, 24.4], [26.4, 20.4], [21.4, 17.9], [19.6, 14.4], [12, 14.4], [19.6, 14.4], [21.4, 17.9], [26.4, 20.4], [31.6, 24.4]], act: "idle", pause: [1, 2.5] },
+];
+// 席が足りない時の予備（立ち）
+const SPARE = { work: [[3, 14.4], [5, 14.4], [7, 14.4], [9, 14.4]], library: [[24, 8.2]], seminar: [[31, 9.6], [33, 9.6], [38.5, 9.6]], oneonone: [[23, 12.2], [28.6, 10.4]], meeting: [[31, 17.6], [33, 17.6], [38.6, 12.4], [38.6, 17.6], [31, 12.4]], lounge: [[19, 22], [20, 23], [6, 23.5], [4, 24.5]], reception: [[32, 25.4], [34, 25.6]] };
+// どの部屋にも入りきらない社員は、ラウンジの空いている一角で立ち話をしている
+const COMMON = []; for (let j = 0; j < 4; j++) for (let i = 0; i < 5; i++) COMMON.push([22.4 + i * 1.5 + (j % 2) * .5, 22.9 + j * 1.3]);
+
+// お客様（クリックできない）
+const GUESTS = [{ x: 34.1, y: 15.75 }, { x: 36.1, y: 15.75 }];
+
+/* ---------- 配置 ---------- */
+const deptRoom = {}; ROOMS.forEach(r => r.depts.forEach(d => deptRoom[d] = r));
+const people = [];
+const used = {};
+for (const m of D.members) {
+  let room = deptRoom[m.dept] || ROOMS.find(r => r.id === "work");
+  const list = SEATS[m.dept] || [];
+  used[m.dept] = used[m.dept] || 0;
+  let seat = list[used[m.dept]++];
+  if (!seat) {
+    const sp = SPARE[room.id === "work" ? "work" : m.dept] || SPARE.work;
+    let pos = sp.shift();
+    if (!pos) { room = ROOMS.find(r => r.id === "lounge"); pos = COMMON.shift() || [22.4 + Math.random() * 6.5, 22.9 + Math.random() * 4]; }
+    seat = { x: pos[0], y: pos[1], pose: "stand", face: "front", act: COMMON.length % 2 ? "talk" : "idle", k: pos[0] + pos[1] };
+  }
+  people.push({ m, room, seat, L: lookFor(m.name, m.look || {}) });
+}
+// 使わなかった椅子も置いておく（空席）
+for (const [dept, list] of Object.entries(SEATS)) list.slice(used[dept] || 0).forEach(s => { if (s.chair) chair(s.x, s.y, s.chair, s.chair === "n" ? s.k - .01 : s.k + .01); });
+// 使った椅子
+for (const p of people) { const s = p.seat; if (s.chair) chair(s.x, s.y + (s.chair === "n" ? -.15 : .1), s.chair, s.chair === "n" ? s.k - .01 : s.k + .01); if (s.laptop) laptop(s.x, s.y + .65, s.k + .05); }
+
+/* ---------- SVGを組み立てる ---------- */
+const svg = document.getElementById("world");
+const defs = `<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky-a"/><stop offset="1" class="sky-b"/></linearGradient>
+<radialGradient id="pool"><stop offset="0" class="pool-in"/><stop offset="1" class="pool-out"/></radialGradient>
+<pattern id="planks" patternUnits="userSpaceOnUse" width="${U}" height="${U / 3}" patternTransform="matrix(.894,.447,-.894,.447,0,0)"><path d="M0 0H${U}M${U / 2} 0V${U / 3}" class="plank"/></pattern>
+<pattern id="grid" patternUnits="userSpaceOnUse" width="${U * 2}" height="${U * 2}" patternTransform="matrix(.894,.447,-.894,.447,0,0)"><path d="M0 0H${U * 2}M0 0V${U * 2}" class="gridl"/></pattern>
+</defs>`;
+const personItems = people.map((p, i) => {
+  const s = p.seat; const walk = !!s.walk;
+  const [x, y] = walk ? s.walk[0] : [s.x, s.y];
+  p.x = x; p.y = y; p.i = i;
+  p.k = walk ? x + y : s.k;
+  return { k: p.k, person: p };
+});
+GUESTS.forEach((g, i) => { const L = lookFor("guest" + i, { top: ["#3A3F48", "#4B5260"][i], topType: "shirt", pants: "#2B3038", style: ["short", "bob"][i], acc: "none" }); const [sx, sy] = P(g.x, g.y); add(meetTable + .02, `<g class="npc idle" transform="translate(${sx.toFixed(1)},${sy.toFixed(1)})">${personSVG(L, "sit", "back", "idle")}</g>`); chair(g.x, g.y + .1, "s", meetTable + .03); });
+
+const all = items.concat(personItems).sort((a, b) => a.k - b.k);
+svg.innerHTML = defs + `<g id="base">${base}${wall}</g><g id="scene"></g><g id="overlay"></g>`;
+const scene = svg.querySelector("#scene"), overlay = svg.querySelector("#overlay");
+const frag = document.createDocumentFragment();
+const tmp = document.createElementNS(NS, "g");
+for (const it of all) {
+  let g;
+  if (it.person) {
+    const p = it.person, s = p.seat;
+    g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "person " + (s.walk ? "idle" : s.act));
+    g.setAttribute("tabindex", "0"); g.setAttribute("role", "button");
+    g.setAttribute("aria-label", `${p.m.name}（${p.m.title}）`);
+    g.dataset.i = p.i;
+    p.pose = s.walk ? "stand" : s.pose; p.face = s.walk ? "front" : s.face; p.act = s.walk ? "idle" : s.act;
+    g.innerHTML = `<ellipse class="ring" cx="0" cy="0" rx="14" ry="7"/>` + personSVG(p.L, p.pose, p.face, p.act) + `<rect class="hit" x="-13" y="-66" width="26" height="70"/>`;
+    p.el = g;
+  } else {
+    tmp.innerHTML = it.s; g = document.createElementNS(NS, "g"); while (tmp.firstChild) g.appendChild(tmp.firstChild);
+  }
+  g.__k = it.k;
+  frag.appendChild(g);
+}
+scene.appendChild(frag);
+const PS = 1; // 人の大きさ（倍率）
+function place(p) { const [sx, sy] = P(p.x, p.y); p.el.setAttribute("transform", `translate(${sx.toFixed(1)},${sy.toFixed(1)}) scale(${p.flip ? -PS : PS},${PS})`); }
+people.forEach(place);
+
+/* ---------- 歩く人 ---------- */
+const walkers = people.filter(p => p.seat.walk);
+walkers.forEach(p => { p.wi = 0; p.wait = 1 + Math.random() * 2; p.dir = 1; });
+function setLook(p, pose, face, act) {
+  if (p.pose === pose && p.face === face && p.act === act) return;
+  p.pose = pose; p.face = face; p.act = act;
+  const sel = p.el.classList.contains("sel");
+  p.el.setAttribute("class", "person " + (pose === "walk" ? "walking" : act) + (sel ? " sel" : ""));
+  p.el.innerHTML = `<ellipse class="ring" cx="0" cy="0" rx="14" ry="7"/>` + personSVG(p.L, pose, face, act) + `<rect class="hit" x="-13" y="-66" width="26" height="70"/>`;
+}
+function resort(p) {
+  const k = p.x + p.y + (p.seat.act === "present" ? 1.6 : 0); p.el.__k = k;
+  let n = p.el.nextSibling; while (n && n.__k < k) n = n.nextSibling;
+  let b = p.el.previousSibling; while (b && b.__k > k) b = b.previousSibling;
+  if (n !== p.el.nextSibling) scene.insertBefore(p.el, n);
+  else if (b !== p.el.previousSibling) scene.insertBefore(p.el, b ? b.nextSibling : scene.firstChild);
+}
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  for (const p of walkers) {
+    const route = p.seat.walk;
+    if (p.wait > 0) { p.wait -= dt; if (p.wait <= 0) p.wi = (p.wi + 1) % route.length; else { setLook(p, "stand", "front", p.seat.act); continue; } }
+    const [tx, ty] = route[p.wi];
+    const dx = tx - p.x, dy = ty - p.y, dist = Math.hypot(dx, dy);
+    const sp = 1.15;
+    if (dist < sp * dt) {
+      p.x = tx; p.y = ty;
+      const pr = p.seat.pause || [.6, 2.2];
+      p.wait = pr[0] + Math.random() * (pr[1] - pr[0]);
+      if (Math.random() < .5) say(p);
+    } else {
+      p.x += dx / dist * sp * dt; p.y += dy / dist * sp * dt;
+      const sdy = dx + dy; // 画面の上へ向かう時は後ろ姿
+      setLook(p, "walk", sdy < 0 ? "back" : "front", "idle");
+    }
+    place(p); resort(p);
+    if (p.bubble) moveBubble(p);
+    if (p === selected) moveTag(p);
+  }
+  requestAnimationFrame(tick);
+}
+if (!reduced && walkers.length) requestAnimationFrame(tick);
+
+/* ---------- ふきだし ---------- */
+const feedEl = document.getElementById("feed");
+const hhmm = () => new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit" }).format(new Date());
+function bubbleXY(p) { const [sx, sy] = P(p.x, p.y); return [sx, sy - (p.pose === "sit" ? 62 : 70) * PS]; }
+function moveBubble(p) { const [x, y] = bubbleXY(p); p.bubble.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`); }
+function say(p, text, o = {}) {
+  if (p.bubble) { if (!o.force) return; clearTimeout(p.bubbleT); p.bubble.remove(); p.bubble = null; }
+  const lines = p.m.doing && p.m.doing.length ? p.m.doing : ["作業中"];
+  text = text || lines[Math.floor(Math.random() * lines.length)];
+  p.now = text;
+  const g = document.createElementNS(NS, "g"); g.setAttribute("class", "bubble");
+  g.innerHTML = `<rect x="0" y="-22" height="20" rx="10"/><path d="M-3 -3 L3 -3 L0 3Z"/><text x="0" y="-8.4" text-anchor="middle">${esc(text)}</text>`;
+  overlay.appendChild(g);
+  const w = g.querySelector("text").getComputedTextLength() + 18;
+  const r = g.querySelector("rect"); r.setAttribute("width", w); r.setAttribute("x", -w / 2);
+  p.bubble = g; moveBubble(p);
+  if (o.log !== false) { const li = document.createElement("li"); li.innerHTML = `<time>${hhmm()}</time><span><b>${esc(p.m.name)}</b>　${esc(text)}</span>`;
+  feedEl.prepend(li); while (feedEl.children.length > 5) feedEl.lastChild.remove(); }
+  if (selected === p) document.getElementById("cNow").textContent = text;
+  p.bubbleT = setTimeout(() => { g.remove(); p.bubble = null; }, o.ms || 4200);
+}
+function chatter() {
+  const free = people.filter(p => !p.bubble && !p.busy);
+  if (free.length) say(free[Math.floor(Math.random() * free.length)], undefined, { log: Math.random() < .25 });
+}
+people.forEach(p => p.now = (p.m.doing && p.m.doing[0]) || "作業中");
+setTimeout(() => { for (let i = 0; i < 4; i++) chatter(); }, 500);
+setInterval(chatter, reduced ? 4000 : 1500);
+
+/* ---------- カメラ ---------- */
+const stage = document.getElementById("stage");
+const BOUNDS = { x: -700, y: -150, w: 1690, h: 1000 };
+let cam = { x: 0, y: 0, w: 100, h: 100 };
+function aspect() { const r = stage.getBoundingClientRect(); return r.width > 10 && r.height > 10 ? r.height / r.width : .6; }
+function apply() { svg.setAttribute("viewBox", `${cam.x.toFixed(1)} ${cam.y.toFixed(1)} ${cam.w.toFixed(1)} ${cam.h.toFixed(1)}`); }
+function frameRect(b, pad = 1.04) {
+  const a = aspect(); let w = b.w * pad, h = w * a;
+  if (h < b.h * pad) { h = b.h * pad; w = h / a; }
+  return { x: b.x + b.w / 2 - w / 2, y: b.y + b.h / 2 - h / 2, w, h };
+}
+let anim = null;
+function goTo(t, ms = 650) {
+  if (reduced) { cam = t; apply(); return; }
+  const s = { ...cam }, t0 = performance.now(); cancelAnimationFrame(anim);
+  const step = now => { const u = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - u, 3); for (const key of ["x", "y", "w", "h"]) cam[key] = s[key] + (t[key] - s[key]) * e; apply(); if (u < 1) anim = requestAnimationFrame(step); };
+  anim = requestAnimationFrame(step);
+}
+function roomBounds(rm) { const [x0, y0, x1, y1] = rm.r; const c = [P(x0, y0, H * .7), P(x1, y0, H * .7), P(x1, y1), P(x0, y1), P(x0, y0), P(x1, y0)]; const xs = c.map(p => p[0]), ys = c.map(p => p[1]); return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }; }
+function fitRect() { if (stage.clientWidth < 760) { const w = 900, h = w * aspect(); return { x: 140 - w / 2, y: 360 - h / 2, w, h }; } return frameRect(BOUNDS, 1); }
+function fit(ms) { goTo(fitRect(), ms); }
+cam = fitRect(); apply();
+new ResizeObserver(() => { const a = aspect(); const cx = cam.x + cam.w / 2, cy = cam.y + cam.h / 2; cam.h = cam.w * a; cam.y = cy - cam.h / 2; cam.x = cx - cam.w / 2; apply(); }).observe(stage);
+function toWorld(cx, cy) { const r = svg.getBoundingClientRect(); return [cam.x + (cx - r.left) / r.width * cam.w, cam.y + (cy - r.top) / r.height * cam.h]; }
+function zoomAt(f, cx, cy) {
+  const nw = Math.max(240, Math.min(2600, cam.w * f)); f = nw / cam.w;
+  const [wx, wy] = toWorld(cx, cy);
+  cam.x = wx - (wx - cam.x) * f; cam.y = wy - (wy - cam.y) * f; cam.w *= f; cam.h *= f; apply();
+}
+svg.addEventListener("wheel", e => { e.preventDefault(); cancelAnimationFrame(anim); zoomAt(Math.exp(e.deltaY * .0015), e.clientX, e.clientY); hideHint(); }, { passive: false });
+const ptrs = new Map(); let moved = 0, pinch = 0;
+svg.addEventListener("pointerdown", e => { ptrs.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; cancelAnimationFrame(anim); if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+svg.addEventListener("pointermove", e => {
+  if (!ptrs.has(e.pointerId)) return;
+  const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 1) {
+    const dx = e.clientX - prev[0], dy = e.clientY - prev[1]; moved += Math.abs(dx) + Math.abs(dy);
+    if (moved > 5) { svg.classList.add("dragging"); if (!svg.hasPointerCapture(e.pointerId)) svg.setPointerCapture(e.pointerId); hideHint(); }
+    const r = svg.getBoundingClientRect(); cam.x -= dx / r.width * cam.w; cam.y -= dy / r.height * cam.h; apply();
+  } else if (ptrs.size === 2) {
+    const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (pinch) zoomAt(pinch / d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; moved = 99;
+  }
+});
+const endPtr = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = 0; svg.classList.remove("dragging"); };
+svg.addEventListener("pointerup", endPtr); svg.addEventListener("pointercancel", endPtr);
+document.getElementById("zin").onclick = () => { const r = svg.getBoundingClientRect(); const t = { ...cam }; const f = .7; t.x += t.w * (1 - f) / 2; t.y += t.h * (1 - f) / 2; t.w *= f; t.h *= f; if (t.w >= 240) goTo(t, 300); };
+document.getElementById("zout").onclick = () => { const t = { ...cam }; const f = 1 / .7; if (t.w * f > 2600) return; t.x -= t.w * (f - 1) / 2; t.y -= t.h * (f - 1) / 2; t.w *= f; t.h *= f; goTo(t, 300); };
+document.getElementById("zfit").onclick = () => { setRoom(null); fit(); };
+const hint = document.getElementById("hint"); let hintGone = false;
+function hideHint() { if (!hintGone) { hintGone = true; hint.hidden = true; } }
+
+/* ---------- 選択とカード ---------- */
+let selected = null;
+const card = document.getElementById("card");
+let tagEl = null;
+function moveTag(p) { if (!tagEl) return; const [sx, sy] = P(p.x, p.y); tagEl.setAttribute("transform", `translate(${sx.toFixed(1)},${(sy + 18).toFixed(1)})`); }
+function portraitSVG(L, size = 88) { return `<svg viewBox="-24 -70 48 48" aria-hidden="true">${personSVG(L, "stand", "front", "idle").replace(/<ellipse[^>]*class="shadow"\/>/, "")}</svg>`; }
+function select(p, focus = true) {
+  if (selected) selected.el.classList.remove("sel");
+  if (tagEl) { tagEl.remove(); tagEl = null; }
+  selected = p;
+  if (!p) { card.hidden = true; return; }
+  p.el.classList.add("sel");
+  hideHint();
+  const m = p.m, d = D.depts[m.dept] || { label: "", en: "" };
+  document.getElementById("cDept").textContent = `${p.room.name} · ${d.label}${p.isLeader ? " · チームリーダー" : ""}`;
+  document.getElementById("cName").innerHTML = esc(m.name) + (m.new ? `<span class="badge-new">NEW</span>` : "");
+  document.getElementById("cTitle").textContent = m.title;
+  const au = document.getElementById("cAuthor"); au.hidden = !m.author; au.textContent = m.author ? `作成者：${m.author}` : "";
+  document.getElementById("cLine").textContent = m.line;
+  document.getElementById("cNow").textContent = p.now;
+  document.getElementById("cPortrait").innerHTML = portraitSVG(p.L);
+  const team = document.getElementById("cTeam");
+  if (m.team && m.team.length) {
+    const tally = {}; m.team.forEach(t => tally[t] = (tally[t] || 0) + 1);
+    team.innerHTML = `<h4>チームの係 ${m.team.length}名</h4><ul>${Object.entries(tally).map(([t, n]) => `<li>${esc(t)}${n > 1 ? " ×" + n : ""}</li>`).join("")}</ul>`;
+  } else team.innerHTML = `<p class="solo">ひとりで担当しています</p>`;
+  card.hidden = false;
+  renderAsk();
+  tagEl = document.createElementNS(NS, "g"); tagEl.setAttribute("class", "tag");
+  tagEl.innerHTML = `<rect y="-2" height="17" rx="4"/><text x="0" y="10.2" text-anchor="middle">${esc(m.name)}</text>`;
+  overlay.appendChild(tagEl);
+  const w = tagEl.querySelector("text").getComputedTextLength() + 14; const rr = tagEl.querySelector("rect"); rr.setAttribute("width", w); rr.setAttribute("x", -w / 2);
+  moveTag(p);
+  if (focus) {
+    const [sx, sy] = P(p.x, p.y); const narrow = stage.clientWidth < 760;
+    const w2 = narrow ? 420 : 760, h2 = w2 * aspect();
+    const offX = narrow ? 0 : w2 * .16, offY = narrow ? h2 * .22 : 0;
+    goTo({ x: sx - w2 / 2 + offX, y: sy - 30 * PS - h2 / 2 + offY, w: w2, h: h2 });
+  }
+}
+scene.addEventListener("click", e => { const g = e.target.closest(".person"); if (!g || moved > 5) return; select(people[+g.dataset.i]); });
+scene.addEventListener("keydown", e => { const g = e.target.closest(".person"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); select(people[+g.dataset.i]); } });
+svg.addEventListener("click", e => { if (!e.target.closest(".person") && moved <= 5 && selected) select(null); });
+document.getElementById("cClose").onclick = () => select(null);
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!inboxEl.hidden) inboxEl.hidden = true; else if (!drawer.hidden) drawer.hidden = true; else select(null); } });
+
+/* ---------- 部屋ナビ ---------- */
+const roomsNav = document.getElementById("rooms");
+let curRoom = null;
+function setRoom(id) { curRoom = id; roomsNav.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.id === (id || "all")))); }
+roomsNav.innerHTML = `<button class="chip" type="button" data-id="all" aria-pressed="true">全体<small>${people.length}</small></button>` +
+  ROOMS.map(r => `<button class="chip" type="button" data-id="${r.id}" aria-pressed="false">${esc(r.name)}<small>${people.filter(p => p.room.id === r.id).length}</small></button>`).join("");
+roomsNav.addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; const id = c.dataset.id; setRoom(id); hideHint(); if (id === "all") fit(); else goTo(frameRect(roomBounds(ROOMS.find(r => r.id === id)), 1.12)); });
+
+/* ---------- 名簿 ---------- */
+const drawer = document.getElementById("drawer");
+const listEl = document.getElementById("rosterList");
+function renderList(q = "") {
+  q = q.trim().toLowerCase();
+  const groups = {};
+  people.forEach(p => { const m = p.m; if (q && !(m.name + m.title + m.line + (m.author || "")).toLowerCase().includes(q)) return; (groups[m.dept] = groups[m.dept] || []).push(p); });
+  listEl.innerHTML = Object.keys(D.depts).filter(d => groups[d]).map(d => `<div class="grp"><h5>${esc(D.depts[d].en)} · ${esc(D.depts[d].label)}（${esc(D.depts[d].room)}）</h5>${groups[d].map(p => `<button class="row" type="button" data-i="${p.i}"><svg viewBox="-16 -66 32 32" aria-hidden="true">${personSVG(p.L, "stand", "front", "idle")}</svg><span style="min-width:0"><b>${esc(p.m.name)}</b><small>${esc(p.m.title)}${p.m.author ? " · " + esc(p.m.author) : ""}</small></span></button>`).join("")}</div>`).join("") || `<p style="padding:16px;color:var(--muted);font-size:13px">見つかりませんでした</p>`;
+}
+function openRoster() {
+  try { inboxEl.hidden = true; } catch (e) {}
+  drawer.hidden = false;
+  try { renderList(document.getElementById("q").value); } catch (e) { console.error(e); }
+  try { document.getElementById("q").focus({ preventScroll: true }); } catch (e) {}
+}
+document.getElementById("openRoster").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); if (drawer.hidden) openRoster(); else drawer.hidden = true; });
+document.getElementById("closeRoster").addEventListener("click", () => { drawer.hidden = true; });
+document.getElementById("q").addEventListener("input", e => renderList(e.target.value));
+listEl.addEventListener("click", e => { const r = e.target.closest(".row"); if (!r) return; if (stage.clientWidth < 760) drawer.hidden = true; select(people[+r.dataset.i]); });
+
+/* ---------- 演出：社員が歩き回る（見た目だけ。担当カードの中身・実際の作業とは連動しない） ---------- */
+const stageFx = (() => {
+  if (reduced) return null;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let SP = 5; // 歩く速さ（マス/秒）
+  const roomName = id => ROOMS.find(r => r.id === id).name;
+
+  /* 通路のつなぎ方（ドアのすき間と、机の列の前の通路） */
+  const NODE = {
+    Ns: [21.6, 3.45], Nc: [21.6, 7.05], No: [21.6, 10.65], Nd: [21.6, 14.25],
+    LD: [22.6, 7.05], L3: [22.6, 3.0],
+    L0: [21.6, 15.6], B1: [24, 15.5], B2: [24, 13.1],
+    L1: [21.6, 17.4], L2: [21.6, 19.0], C1: [22.5, 18.3], C2: [28.0, 18.3], CD: [29.5, 17.3],
+    M1: [31.2, 17.0], M2: [31.2, 12.4], M3: [32.3, 12.4], M4: [38.7, 12.4], M5: [38.7, 17.2], MD: [38.4, 18.4],
+    E0: [38.4, 20.2], E1: [38.4, 24.4], E2: [31.6, 24.4], E3: [26.4, 20.4],
+    S1: [32, 9.3], P1: [17.3, 20.2], P2: [11, 20.2],
+  };
+  const EDGES = [["Ns", "Nc"], ["Nc", "No"], ["No", "Nd"], ["Nc", "LD"], ["LD", "L3"], ["Nd", "L0"], ["L0", "L1"], ["L1", "L2"], ["L0", "B1"], ["B1", "B2"],
+    ["L1", "C1"], ["C1", "C2"], ["C2", "CD"], ["CD", "M1"], ["M1", "M2"], ["M2", "M3"], ["M3", "M4"], ["M4", "M5"], ["M5", "MD"], ["MD", "E0"], ["E0", "E1"], ["E1", "E2"], ["E2", "E3"], ["E3", "L2"], ["M3", "S1"], ["L2", "P1"], ["P1", "P2"]];
+  const ADJ = {};
+  EDGES.forEach(([a, b]) => { const d = Math.hypot(NODE[a][0] - NODE[b][0], NODE[a][1] - NODE[b][1]); (ADJ[a] = ADJ[a] || []).push([b, d]); (ADJ[b] = ADJ[b] || []).push([a, d]); });
+  function graphPath(a, b) {
+    if (a === b) return [a];
+    const dist = { [a]: 0 }, prev = {}, todo = new Set(Object.keys(NODE));
+    while (todo.size) {
+      let u = null; for (const k of todo) if (dist[k] !== undefined && (u === null || dist[k] < dist[u])) u = k;
+      if (u === null || u === b) break;
+      todo.delete(u);
+      for (const [v, d] of ADJ[u] || []) if (dist[v] === undefined || dist[u] + d < dist[v]) { dist[v] = dist[u] + d; prev[v] = u; }
+    }
+    const out = [b]; while (out[0] !== a) { if (prev[out[0]] === undefined) return null; out.unshift(prev[out[0]]); } return out;
+  }
+  // 場所A → 場所B の歩く道すじ。場所は { attach:通路の点, via:[通路の点から場所までの点...], x, y, ... }
+  function route(A, B) {
+    if (A.direct || B.direct) return [[B.x, B.y]];
+    let pts = [];
+    if (A.lane !== undefined && A.lane === B.lane) pts = [...A.via.slice(0, -1).reverse(), ...B.via]; // 同じ列の机どうしは、通路だけで行き来する
+    else {
+      pts = [...A.via.slice(0, -1).reverse(), NODE[A.attach]];
+      (graphPath(A.attach, B.attach) || [A.attach]).slice(1).forEach(id => pts.push(NODE[id]));
+      pts.push(...B.via);
+    }
+    return pts.filter((q, i) => Math.hypot(q[0] - (i ? pts[i - 1][0] : A.x), q[1] - (i ? pts[i - 1][1] : A.y)) > .05);
+  }
+
+  /* 席（ホーム）の作り方：机の列・エントランスの受付・商談の席だけ動く。それ以外は座ったまま */
+  const ROWN = { strategy: "Ns", creative: "Nc", ops: "No", dev: "Nd", newcomer: "Nd" };
+  function homeOf(p) {
+    const s = p.seat, d = p.m.dept; if (s.walk) return null;
+    const b = { x: s.x, y: s.y, pose: s.pose, face: s.face, act: s.act, k: s.k, room: p.room.id };
+    if (ROWN[d] && s.pose === "sit") { const ay = NODE[ROWN[d]][1], g = s.x + .925; return { ...b, attach: ROWN[d], lane: ay, via: [[g, ay], [g, s.y], [s.x, s.y]] }; }
+    if (d === "reception" && s.pose === "stand") return { ...b, attach: "E2", via: [[32.0, 24.4], [32.0, 21.0], [s.x, 21.0], [s.x, s.y]] };
+    if (d === "meeting" && s.pose === "sit") return { ...b, attach: "M3", via: [[s.x, 12.4], [s.x, s.y]] };
+    return null;
+  }
+  const actors = people.filter(p => (p.fx = homeOf(p)));
+  if (actors.length < 2) return null;
+
+  /* 行き先 */
+  const SPOTS = { library: [], seminar: [], presenter: null, booth: [], meet: [], sofa: [], cafe: [], arm: [], ppW: null, ppE: null };
+  [24.2, 26.0, 27.8].forEach(x => SPOTS.library.push({ room: "library", x, y: 1.8, pose: "stand", face: "back", act: "read", k: Math.max(x + 1.85, 27.6), attach: "L3", via: [[x, 3.0], [x, 1.8]], text: "資料を調べ中" }));
+  (SEATS.seminar || []).slice(1).forEach((s, i) => { const row2 = s.y > 6; SPOTS.seminar.push({ room: "seminar", x: s.x, y: s.y, pose: "sit", face: s.face, act: "read", k: s.k, attach: "S1", via: row2 ? [[s.x, 9.3], [s.x, s.y]] : [[33.5, 9.3], [33.5, 5.9], [s.x, 5.9], [s.x, s.y]], taken: (used.seminar || 0) > i + 1, text: "勉強会中" }); });
+  SPOTS.presenter = { room: "seminar", x: 36.2, y: 2.4, pose: "stand", face: "front", act: "present", k: 36.2 + 2.4 + 1.6, attach: "S1", via: [[33.5, 9.3], [33.5, 2.4], [36.2, 2.4]], text: "勉強会を進行中" };
+  (SEATS.oneonone || []).forEach((s, i) => SPOTS.booth.push({ room: "booth", x: s.x, y: s.y, pose: "sit", face: s.face, act: "talk", k: s.k, attach: "B2", via: i === 0 ? [[24, 11.2], [s.x, s.y]] : [[s.x, s.y]], taken: (used.oneonone || 0) > i, text: "1on1中" }));
+  [[31.0, 14.0, false], [31.0, 15.3, true]].forEach(([x, y, flip]) => SPOTS.meet.push({ room: "meeting", x, y, pose: "stand", face: "front", act: "talk", flip, k: x + y + .05, attach: "M2", via: [[x, y]], text: "打ち合わせ中" }));
+  (SEATS.meeting || []).forEach((s, i) => SPOTS.meet.push({ room: "meeting", x: s.x, y: s.y, pose: "sit", face: "front", act: "talk", k: s.k, attach: "M3", via: [[s.x, 12.4], [s.x, s.y]], taken: (used.meeting || 0) > i, text: "打ち合わせ中" }));
+  [0, 1].forEach(i => { const s = SEATS.lounge[i]; SPOTS.sofa.push({ room: "lounge", x: s.x, y: s.y, pose: "sit", face: "front", act: "talk", k: s.k, attach: "L2", via: [[s.x, 18.9], [s.x, s.y]], taken: (used.lounge || 0) > i, text: "休憩中☕" }); });
+  [4, 5].forEach(i => { const s = SEATS.lounge[i]; SPOTS.arm.push({ room: "lounge", x: s.x, y: s.y, pose: "sit", face: "front", act: s.act, k: s.k, attach: "P2", via: [[s.x, s.y]], taken: (used.lounge || 0) > i, text: "ひと息つき中" }); });
+  [23.4, 25.1, 26.8].forEach(x => SPOTS.cafe.push({ room: "lounge", x, y: 18.0, pose: "stand", face: "back", act: "idle", k: x + 18.05, attach: "C1", via: [[x, 18.3], [x, 18.0]], text: "休憩中☕" }));
+  SPOTS.ppW = { room: "lounge", x: 11.0, y: 22.2, pose: "stand", face: "front", act: "present", k: 33.25, attach: "P2", via: [[11.0, 22.2]], text: "卓球中🏓" };
+  SPOTS.ppE = { room: "lounge", x: 17.4, y: 22.2, pose: "stand", face: "front", act: "present", flip: true, k: 39.65, attach: "P1", via: [[17.4, 22.2]], text: "卓球中🏓" };
+  const freeOf = list => list.filter(s => !s.taken);
+
+  /* 動かす道具 */
+  function resortK(p, k) {
+    const el = p.el; el.__k = k;
+    let n = el.nextSibling; while (n && n.__k < k) n = n.nextSibling;
+    let b = el.previousSibling; while (b && b.__k > k) b = b.previousSibling;
+    if (n !== el.nextSibling) scene.insertBefore(el, n);
+    else if (b !== el.previousSibling) scene.insertBefore(el, b ? b.nextSibling : scene.firstChild);
+  }
+  const setNow = (p, text) => { p.now = text; if (selected === p) document.getElementById("cNow").textContent = text; };
+  const defaultNow = p => (p.m.doing && p.m.doing.length ? pick(p.m.doing) : "作業中");
+  function logFeed(p, text) {
+    const li = document.createElement("li"); li.innerHTML = `<time>${hhmm()}</time><span><b>${esc(p.m.name)}</b>　${esc(text)}</span>`;
+    feedEl.prepend(li); while (feedEl.children.length > 5) feedEl.lastChild.remove();
+  }
+  function arriveAt(p, pl) {
+    p.path = null; p.x = pl.x; p.y = pl.y; p.flip = !!pl.flip;
+    setLook(p, pl.pose, pl.face, pl.act); place(p); resortK(p, pl.k);
+    if (p.bubble) moveBubble(p); if (p === selected) moveTag(p);
+  }
+  const walk = (p, pts) => new Promise(res => { if (!pts.length) return res(); p.path = pts.map(q => q.slice()); p.pathDone = res; });
+  const talk = (p, text, ms = 3200) => say(p, text, { force: true, log: false, ms });
+
+  let ball = null;
+  function startBall(ms) {
+    const el = document.createElementNS(NS, "circle"); el.setAttribute("r", 3.4); el.setAttribute("class", "ppball"); overlay.appendChild(el);
+    ball = { el, t0: performance.now(), end: performance.now() + ms };
+  }
+  function flyDoc(a, b, ms) {
+    return new Promise(res => {
+      const g = document.createElementNS(NS, "g"); g.setAttribute("class", "doc");
+      g.innerHTML = `<rect x="-7" y="-9" width="14" height="18" rx="2"/><path d="M-4 -3H4M-4 1H4M-4 5H1"/>`; overlay.appendChild(g);
+      const A = P(a.x, a.y), B = P(b.x, b.y), t0 = performance.now();
+      const step = now => {
+        const u = Math.min(1, (now - t0) / ms), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        const x = A[0] + (B[0] - A[0]) * e, y = A[1] + (B[1] - A[1]) * e - 70 * PS - 34 * Math.sin(Math.PI * u);
+        g.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${((u - .5) * 24).toFixed(1)})`);
+        if (u < 1) requestAnimationFrame(step); else { g.remove(); res(); }
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* 行き先まで歩き、しばらく過ごして、席に戻る */
+  async function trip(p, spot, o) {
+    p.busy = true; p.away = true; spot.taken = true;
+    try {
+      if (o.delay) await sleep(o.delay);
+      const rn = roomName(spot.room);
+      setNow(p, `${rn}へ移動中`); logFeed(p, `→ ${rn}へ移動`);
+      await walk(p, route(p.fx, spot));
+      arriveAt(p, spot);
+      setNow(p, spot.text); talk(p, o.line || spot.text, Math.min(o.dur, 5000));
+      if (o.onArrive) o.onArrive();
+      await sleep(o.dur);
+      setNow(p, "席に戻り中");
+      await walk(p, route(spot, p.fx));
+    } finally {
+      arriveAt(p, p.fx); spot.taken = false; p.busy = false; p.away = false; p.cool = Date.now() + rand(7000, 14000); setNow(p, defaultNow(p));
+    }
+  }
+
+  /* チームのリーダー（名簿でいちばん先に書いた人）への相談 */
+  const byDept = {}; actors.forEach(p => (byDept[p.m.dept] = byDept[p.m.dept] || []).push(p));
+  Object.values(byDept).forEach(g => { if (g.length > 1) g[0].isLeader = true; });
+  const leaders = actors.filter(p => p.isLeader);
+  function consultSpot(L) {
+    const h = L.fx;
+    if (h.lane !== undefined) { const g = h.x + .925, y = h.y + .05; return { room: h.room, x: g, y, pose: "stand", face: "front", act: "talk", flip: true, k: g + y + .1, attach: h.attach, lane: h.lane, via: [[g, h.lane], [g, y]] }; }
+    if (h.pose === "sit") return { direct: true, room: h.room, x: h.x, y: h.y - 1.1, pose: "stand", face: "front", act: "talk", k: h.x + h.y - 1.05 };
+    return { direct: true, room: h.room, x: h.x + 1.0, y: h.y, pose: "stand", face: "front", act: "talk", flip: true, k: h.x + h.y + 1.05 };
+  }
+  const Q = ["ちょっと相談いいですか？", "この方向で合ってます？", "ここ、見てもらえますか？"], ANS = ["いいね！", "それで進めよう", "いい感じ、続けて"];
+  async function consult(m, L) {
+    m.busy = L.busy = true; const spot = consultSpot(L);
+    try {
+      m.away = true; setNow(m, `${L.m.name}の席へ移動中`); logFeed(m, `→ ${L.m.name}の席へ移動`);
+      await walk(m, route(m.fx, spot)); arriveAt(m, spot);
+      setNow(m, `${L.m.name}に相談中`); setNow(L, `${m.m.name}の相談に対応中`);
+      logFeed(m, `が ${L.m.name} に相談中`); talk(m, pick(Q), 3000);
+      await sleep(3200); talk(L, pick(ANS), 3000);
+      await sleep(3200);
+      setNow(m, "席に戻り中"); await walk(m, route(spot, m.fx));
+    } finally {
+      arriveAt(m, m.fx); m.busy = L.busy = false; m.away = false; m.cool = L.cool = Date.now() + rand(7000, 14000); setNow(m, defaultNow(m)); setNow(L, defaultNow(L));
+    }
+  }
+  const freeP = p => !p.busy && Date.now() >= (p.cool || 0);
+  function tryConsult() {
+    for (const L of shuffle(leaders)) {
+      if (!freeP(L)) continue;
+      const ms = (byDept[L.m.dept] || []).filter(p => p !== L && freeP(p)); if (!ms.length) continue;
+      consult(pick(ms), L); return true;
+    }
+    return false;
+  }
+  /* 書類の受け渡し（歩かない。席にいる二人の間を書類が飛ぶ） */
+  async function handoff() {
+    const free = shuffle(actors.filter(p => !p.busy && !p.away)); if (free.length < 2) return;
+    const [a, b] = free; a.busy = b.busy = true;
+    try {
+      talk(a, "これ、お願いします", 2200); setNow(a, `${b.m.name}に資料を受け渡し中`); logFeed(a, `→ ${b.m.name} に資料を受け渡し`);
+      await sleep(500); await flyDoc(a, b, 1500);
+      setNow(b, "受け取りました、続きやります"); talk(b, "受け取りました、続きやります", 3600); await sleep(3600);
+    } finally { a.busy = b.busy = false; setNow(a, defaultNow(a)); setNow(b, defaultNow(b)); }
+  }
+  /* 人が集まる出来事 */
+  function evSeminar() {
+    const seats = shuffle(freeOf(SPOTS.seminar)), free = shuffle(actors.filter(freeP)), n = Math.min(free.length, seats.length + 1, 3 + Math.floor(Math.random() * 2));
+    if (n < 3 || SPOTS.presenter.taken) return false;
+    const spots = [SPOTS.presenter, ...seats], dur = rand(15000, 22000);
+    free.slice(0, n).forEach((p, i) => trip(p, spots[i], { dur, delay: i * 900, line: i === 0 ? "では、始めましょう" : pick(["なるほど", "勉強会中", "メモ取ります"]) }));
+    return true;
+  }
+  function pair(spotsList, lines, dur) {
+    const spots = shuffle(freeOf(spotsList)), free = shuffle(actors.filter(freeP));
+    if (spots.length < 2 || free.length < 2) return false;
+    [0, 1].forEach(i => trip(free[i], spots[i], { dur, delay: i * 700, line: lines[i] }));
+    return true;
+  }
+  const evMeeting = () => pair(SPOTS.meet, ["この内容でどうでしょう？", "いいですね、進めましょう"], rand(13000, 19000));
+  const evBooth = () => pair(SPOTS.booth, ["最近どう？", "順調です"], rand(12000, 18000));
+  function evPingPong() {
+    if (SPOTS.ppW.taken || SPOTS.ppE.taken) return false;
+    const free = shuffle(actors.filter(freeP)); if (free.length < 2) return false;
+    const dur = rand(12000, 18000); let here = 0;
+    [SPOTS.ppW, SPOTS.ppE].forEach((s, i) => trip(free[i], s, { dur, delay: i * 600, onArrive: () => { if (++here === 2) startBall(dur - 800); } }));
+    return true;
+  }
+  function evSingle() {
+    const free = actors.filter(freeP); if (!free.length) return false;
+    const pools = [[30, SPOTS.library], [24, SPOTS.sofa.concat(SPOTS.cafe)], [10, SPOTS.arm], [14, SPOTS.seminar], [8, SPOTS.booth]];
+    let r = Math.random() * 86, list = SPOTS.library;
+    for (const [w, l] of pools) { if ((r -= w) < 0) { list = l; break; } }
+    let spots = freeOf(list); if (!spots.length) spots = freeOf(SPOTS.library.concat(SPOTS.cafe, SPOTS.sofa, SPOTS.arm)); if (!spots.length) return false;
+    const spot = pick(spots), p = pick(free);
+    trip(p, spot, { dur: rand(8000, 17000) }); return true;
+  }
+  const hi = Math.min(6, Math.max(2, Math.floor(actors.length * .5))), lo = Math.min(4, Math.max(1, Math.ceil(actors.length * .3))); // 同時に動くのは最大6人
+  function spawn() {
+    const cap = hi - actors.filter(p => p.away).length; if (cap < 1) return;
+    const r = Math.random();
+    if (r < .22 && tryConsult()) return;
+    if (r < .32 && cap >= 3 && evSeminar()) return;
+    if (r < .42 && cap >= 2 && evMeeting()) return;
+    if (r < .50 && cap >= 2 && evPingPong()) return;
+    if (r < .56 && cap >= 2 && evBooth()) return;
+    evSingle();
+  }
+  const guard = f => { try { f(); } catch (e) { console.error(e); } };
+  setInterval(() => guard(() => { const away = actors.filter(p => p.away).length; if (away < lo || (away < hi && Math.random() < .25)) spawn(); }), 900);
+  for (let i = 0; i < lo; i++) setTimeout(() => guard(spawn), 700 + i * 650);
+  (function loop() { setTimeout(() => { guard(handoff); loop(); }, rand(4500, 8500)); })();
+
+  /* 毎フレーム：歩く・卓球の球・部屋タブの人数 */
+  let last2 = performance.now();
+  function frame(now) {
+    const dt = Math.min(.1, (now - last2) / 1000); last2 = now;
+    for (const p of actors) {
+      if (!p.path || !p.path.length) continue;
+      const [tx, ty] = p.path[0], dx = tx - p.x, dy = ty - p.y, dist = Math.hypot(dx, dy), step = SP * dt;
+      if (dist <= step) { p.x = tx; p.y = ty; p.path.shift(); } else { p.x += dx / dist * step; p.y += dy / dist * step; }
+      const sx = dx - dy, sy = dx + dy;
+      if (Math.abs(sx) > .02) p.flip = sx < 0;
+      setLook(p, "walk", sy < 0 ? "back" : "front", "idle");
+      place(p); resortK(p, p.x + p.y + .05);
+      if (p.bubble) moveBubble(p); if (p === selected) moveTag(p);
+      if (!p.path.length && p.pathDone) { const f = p.pathDone; p.pathDone = null; f(); }
+    }
+    if (ball) {
+      if (now > ball.end) { ball.el.remove(); ball = null; }
+      else { const u = ((now - ball.t0) / 620) % 2, f = u < 1 ? u : 2 - u, a = P(11.9, 22.2, 27), b = P(16.7, 22.2, 27); ball.el.setAttribute("cx", (a[0] + (b[0] - a[0]) * f).toFixed(1)); ball.el.setAttribute("cy", (a[1] + (b[1] - a[1]) * f - 14 * Math.sin(Math.PI * f)).toFixed(1)); }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  const roomIdOf = p => { if (!p.away) return p.room.id; for (const r of ROOMS) { const [x0, y0, x1, y1] = r.r; if (p.x >= x0 && p.x < x1 && p.y >= y0 && p.y < y1) return r.id; } return p.room.id; };
+  setInterval(() => {
+    const c = {}; people.forEach(p => { const id = p.fx ? roomIdOf(p) : p.room.id; c[id] = (c[id] || 0) + 1; });
+    roomsNav.querySelectorAll(".chip").forEach(ch => { const id = ch.dataset.id; if (id === "all") return; const s = ch.querySelector("small"), v = String(c[id] || 0); if (s.textContent !== v) s.textContent = v; });
+  }, 400);
+  return { actors, leaders, route, SPOTS, NODE, EDGES, setSpeed: v => { SP = v; } };
+})();
+
+/* ---------- ヘッダー ---------- */
+document.getElementById("officeName").innerHTML = esc(D.office.name).replace(/^AI/, "<b>AI</b>");
+document.getElementById("owner").textContent = D.office.owner ? `${D.office.owner}のAI社員たち` : "";
+document.getElementById("sSkills").textContent = D.stats.skills;
+document.getElementById("sAgents").textContent = D.stats.agents;
+document.getElementById("sDepts").textContent = Object.keys(D.depts).filter(d => counts[d]).length;
+const clockEl = document.getElementById("clock");
+const tickClock = () => clockEl.textContent = `TOKYO ${hhmm()} · 全員稼働中`;
+tickClock(); setInterval(tickClock, 15000);
+
+/* ---------- 「このスキルがほしい」：申請 → 持ち主が承認 → 受け取り ---------- */
+// 申請は requests/<申請した人>、承認は grants/<申請した人>（持ち主だけが書ける）、
+// 受け渡し用ファイルの置き場所は vault/bundles（持ち主だけが読める）に入っている。
+const SHARE = D.members.some(m => m.share);
+const askEl = document.getElementById("cAsk");
+const inboxEl = document.getElementById("inbox");
+const S = { db: null, user: null, dl: null, me: null, owner: false, blocked: false, myReq: {}, myGrant: {}, reqDocs: [], vault: {} };
+const ownerName = (D.office.approver || D.office.owner) ? (D.office.approver || D.office.owner) + "さん" : "持ち主";
+const use = name => (window.claude && window.claude.use ? window.claude.use(name) : Promise.resolve(null)).catch(() => null);
+let toastTimer = 0;
+function flash(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 4200); }
+function askState(m) {
+  if (!m.share) return null;
+  if (!S.db || !S.me) return { kind: "off", text: "申請するには、claude.ai にログインした状態でこのページを開いてください。" };
+  if (S.owner) return { kind: "off", text: "あなたのスキルです。届いた申請は右上の「申請」から確認できます。" };
+  if (S.myGrant[m.k]) return { kind: "get" };
+  const r = S.myReq[m.k];
+  if (r && r.status === "declined") return { kind: "declined" };
+  if (r) return { kind: "pending" };
+  if (S.blocked) return { kind: "off", text: "このページは閲覧だけの共有なので、申請できません。" + ownerName + "に共有の設定を頼んでください。" };
+  return { kind: "ask" };
+}
+function renderAsk() {
+  if (!selected) return;
+  const st = askState(selected.m);
+  if (!st) { askEl.hidden = true; return; }
+  askEl.hidden = false;
+  if (st.kind === "ask") askEl.innerHTML = `<button class="btn primary wide" data-act="ask" type="button">このスキルがほしい</button><small>${esc(ownerName)}が承認すると、ここから受け取れるようになります。</small>`;
+  else if (st.kind === "pending") askEl.innerHTML = `<button class="btn wide" type="button" disabled>申請中（承認待ち）</button><small>承認されると、このボタンが「受け取る」に変わります。</small><button class="link" data-act="cancel" type="button">申請を取り消す</button>`;
+  else if (st.kind === "get") askEl.innerHTML = `<button class="btn primary wide" data-act="get" type="button">承認されました：受け取る（zip）</button><small>受け取ったzipを Claude にドラッグして「このスキルを入れて」と頼むと使えます。</small>`;
+  else if (st.kind === "declined") askEl.innerHTML = `<button class="btn wide" type="button" disabled>今回は見送りになりました</button><small>理由は${esc(ownerName)}に直接聞いてみてください。</small>`;
+  else askEl.innerHTML = `<small>${esc(st.text)}</small>`;
+}
+async function merge(path, body) { const ref = S.db.doc(path); const snap = await ref.get(); if (snap.exists) await ref.update(body); else await ref.set(body); }
+async function requestSkill(m) {
+  try { await merge("requests/" + S.me, { skills: { [m.k]: { name: m.name, at: Date.now(), status: "pending" } } }); flash("申請しました。" + ownerName + "の承認を待っています。"); }
+  catch (e) { if (e && e.code === "invalid_argument") { S.blocked = true; renderAsk(); } else { flash("申請できませんでした。少し待ってからもう一度押してください。"); renderAsk(); } }
+}
+async function cancelRequest(m) {
+  try { const ref = S.db.doc("requests/" + S.me); const snap = await ref.get(); if (!snap.exists) return; const skills = { ...(snap.data().skills || {}) }; delete skills[m.k]; await ref.set({ skills }); flash("申請を取り消しました。"); }
+  catch { flash("取り消せませんでした。少し待ってからもう一度押してください。"); }
+}
+function readme(doc) {
+  const lines = [`# 「${doc.name}」を受け取りました`, "", `${doc.from || "持ち主"}さんのAIオフィスから受け取ったスキルです（${doc.made} 時点）。`, "", "## 入れ方", "", "いつも Claude を使っているフォルダで、このzipを Claude にドラッグして、こう頼んでください。", "", "> このスキルを入れて。自分の環境で動くように直して", "", "- `skills/` か `commands/` の中身は、`.claude/skills/`（または `.claude/commands/`）に入ります", "- `agents/` があれば、その中身は `.claude/agents/` に入ります（スキルと一緒に働く係です）", "", "## 気をつけること", "", "- 元の持ち主の環境（フォルダの場所・設定ファイル・つないでいるサービス）を前提に書かれている所があります。入れたあと Claude に「自分の環境に合わせて直して」と頼むと安全です"];
+  if (doc.skipped && doc.skipped.length) lines.push("- 大きすぎて入っていないファイルがあります：" + doc.skipped.join("、") + "。必要なら持ち主に直接もらってください");
+  return lines.join("\n") + "\n";
+}
+async function receive(m, btn) {
+  const g = S.myGrant[m.k];
+  if (!g || !window.JSZip) { flash("受け取りの準備ができませんでした。ページを開き直してください。"); return; }
+  if (!S.dl) { flash("この画面ではファイルを保存できません。claude.ai でページを開いてください。"); return; }
+  btn.disabled = true; btn.textContent = "準備中…";
+  try {
+    const res = await fetch("/_blob/" + g.asset);
+    if (!res.ok) throw new Error("fetch");
+    const txt = await res.text();
+    const doc = JSON.parse(txt.slice(txt.indexOf("=") + 1).replace(/;\s*$/, ""));
+    const zip = new JSZip();
+    const top = doc.kind === "command" ? "commands/" : "skills/";
+    for (const f of doc.files) zip.file((f.to === "agent" ? "" : top) + f.path, f.data, f.enc === "base64" ? { base64: true } : {});
+    zip.file("はじめに読んでください.md", readme(doc));
+    const blob = await zip.generateAsync({ type: "blob" });
+    await S.dl.save({ filename: `${doc.name}.zip`, data: blob });
+    flash("保存しました。zipを Claude にドラッグして「このスキルを入れて」と頼んでください。");
+  } catch (e) {
+    if (!(e && e.code === "declined")) flash("受け取れませんでした。少し待ってもう一度押すか、" + ownerName + "に連絡してください。");
+  } finally { btn.disabled = false; btn.textContent = "承認されました：受け取る（zip）"; }
+}
+askEl.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b || !selected) return;
+  const m = selected.m, act = b.dataset.act;
+  if (act === "ask") { b.disabled = true; requestSkill(m); }
+  else if (act === "cancel") cancelRequest(m);
+  else if (act === "get") receive(m, b);
+});
+
+// 持ち主：届いた申請の一覧
+const inboxList = document.getElementById("inboxList");
+const fmtDay = t => new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(t));
+function pendingList() {
+  const out = [];
+  for (const d of S.reqDocs) for (const [k, r] of Object.entries(d.data().skills || {})) if (r.status === "pending") out.push({ uid: d.id, k, name: r.name, at: r.at || 0 });
+  return out.sort((a, b) => a.at - b.at);
+}
+async function renderInbox() {
+  const list = pendingList();
+  document.getElementById("inboxCount").textContent = list.length;
+  if (inboxEl.hidden) return;
+  if (!list.length) { inboxList.innerHTML = `<p class="empty">いま届いている申請はありません。社員カードの「このスキルがほしい」が押されると、ここに並びます。</p>`; return; }
+  const ps = S.user && S.user.profiles ? await S.user.profiles([...new Set(list.map(r => r.uid))]) : {};
+  inboxList.innerHTML = "";
+  for (const r of list) {
+    const row = document.createElement("div"); row.className = "req";
+    const who = (ps[r.uid] && ps[r.uid].name) || "メンバー";
+    row.innerHTML = `<div><b></b><small></small></div><div class="acts"><button class="btn primary sm" data-act="ok" type="button">承認</button><button class="btn sm" data-act="no" type="button">見送り</button></div>`;
+    row.querySelector("b").textContent = r.name;
+    row.querySelector("small").textContent = `${who}さん · ${fmtDay(r.at)}`;
+    row.querySelector('[data-act="ok"]').onclick = e => decide(r, true, e.target);
+    row.querySelector('[data-act="no"]').onclick = e => decide(r, false, e.target);
+    inboxList.appendChild(row);
+  }
+}
+async function decide(r, ok, btn) {
+  btn.disabled = true;
+  try {
+    if (ok) {
+      const v = S.vault[r.k];
+      if (!v || !v.asset) { flash("このスキルの受け渡し用ファイルがまだ置かれていません。Claude に「AIオフィスを更新して」と頼んでください。"); btn.disabled = false; return; }
+      await merge("grants/" + r.uid, { skills: { [r.k]: { name: r.name, asset: v.asset, at: Date.now() } } });
+    }
+    await S.db.doc("requests/" + r.uid).update({ skills: { [r.k]: { status: ok ? "approved" : "declined", decidedAt: Date.now() } } });
+    flash(ok ? `「${r.name}」を承認しました。` : `「${r.name}」を見送りにしました。`);
+  } catch { flash("保存できませんでした。少し待ってもう一度押してください。"); btn.disabled = false; }
+}
+document.getElementById("openInbox").onclick = () => { drawer.hidden = true; inboxEl.hidden = false; renderInbox(); };
+document.getElementById("closeInbox").onclick = () => inboxEl.hidden = true;
+
+(async () => {
+  if (!SHARE) return;
+  const [db, user, dl] = await Promise.all([use("db"), use("user"), use("downloads")]);
+  S.db = db; S.user = user; S.dl = dl;
+  if (user) { S.me = await user.id(); S.owner = await user.isOwner(); }
+  if (db && S.me) {
+    const fail = () => {};
+    if (S.owner) {
+      document.getElementById("openInbox").hidden = false;
+      db.collection("requests").onSnapshot(snap => { S.reqDocs = snap.docs; renderInbox(); }, fail);
+      db.doc("vault/bundles").onSnapshot(snap => { S.vault = (snap.exists && snap.data().skills) || {}; }, fail);
+    } else {
+      db.doc("requests/" + S.me).onSnapshot(snap => { S.myReq = (snap.exists && snap.data().skills) || {}; renderAsk(); }, fail);
+      db.doc("grants/" + S.me).onSnapshot(snap => { S.myGrant = (snap.exists && snap.data().skills) || {}; renderAsk(); }, fail);
+    }
+  }
+  renderAsk();
+})();
+</script>
